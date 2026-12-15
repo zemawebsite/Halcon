@@ -660,6 +660,34 @@ export default function AdminDashboard({
                     className="neo-input w-full px-3.5 py-2.5 text-sm"
                   />
                 </div>
+                <div>
+                  <label className="block text-xs font-bold text-steel-700 mb-1">Secondary Email</label>
+                  <input
+                    type="email"
+                    value={content.company.secondaryEmail || ''}
+                    onChange={(e) =>
+                      updateContent((p) => ({
+                        ...p,
+                        company: { ...p.company, secondaryEmail: e.target.value },
+                      }))
+                    }
+                    className="neo-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-steel-700 mb-1">Area of Specialization</label>
+                  <input
+                    type="text"
+                    value={content.company.specialization || ''}
+                    onChange={(e) =>
+                      updateContent((p) => ({
+                        ...p,
+                        company: { ...p.company, specialization: e.target.value },
+                      }))
+                    }
+                    className="neo-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
                 <div className="md:col-span-2">
                   <label className="block text-xs font-bold text-steel-700 mb-1">Head Office Address</label>
                   <input
@@ -1177,7 +1205,23 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-steel-700 mb-1">
-                    Managing Director Name
+                    Chairman / CEO
+                  </label>
+                  <input
+                    type="text"
+                    value={content.company.chairman || ''}
+                    onChange={(e) =>
+                      updateContent((p) => ({
+                        ...p,
+                        company: { ...p.company, chairman: e.target.value },
+                      }))
+                    }
+                    className="neo-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-steel-700 mb-1">
+                    Managing Director
                   </label>
                   <input
                     type="text"
@@ -1186,22 +1230,6 @@ export default function AdminDashboard({
                       updateContent((p) => ({
                         ...p,
                         company: { ...p.company, managingDirector: e.target.value },
-                      }))
-                    }
-                    className="neo-input w-full px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-steel-700 mb-1">
-                    Leadership Focus / Title
-                  </label>
-                  <input
-                    type="text"
-                    value={content.company.managingDirectorFocus || ''}
-                    onChange={(e) =>
-                      updateContent((p) => ({
-                        ...p,
-                        company: { ...p.company, managingDirectorFocus: e.target.value },
                       }))
                     }
                     className="neo-input w-full px-3.5 py-2.5 text-sm"

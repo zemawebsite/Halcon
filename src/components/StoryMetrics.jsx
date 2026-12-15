@@ -1,5 +1,5 @@
 import React from 'react'
-import { Calendar, ClipboardCheck, Cpu, Award, Globe, HardHat } from 'lucide-react'
+import { Calendar, ClipboardCheck, Cpu, Award, Globe, HardHat, CheckCircle2 } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
 
 const ICONS = {
@@ -13,7 +13,7 @@ const ICONS = {
 
 export default function StoryMetrics() {
   const { content } = useSiteContent()
-  const { company, story, metrics } = content
+  const { company, story, metrics, prestigiousClients } = content
 
   return (
     <section
@@ -22,35 +22,47 @@ export default function StoryMetrics() {
     >
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Tall Portrait Architectural Photo */}
+          {/* Left Column: Tall Portrait Architectural Photo + Executive Leadership Overlay */}
           <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[3/4] max-h-[640px] w-full">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[3/4] max-h-[660px] w-full">
               <img
                 src="./images/story-engineer.jpg"
                 alt="Halcon Civil Engineer overseeing modern high-rise construction"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-halcon-deep/90 backdrop-blur-md border border-steel-300/20 rounded-xl px-5 py-4 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.16em] text-steel-300 font-semibold">
-                  Leadership
-                </p>
-                <p className="text-sm font-semibold text-white mt-0.5">
-                  {company.managingDirector}
-                </p>
-                <p className="text-xs text-steel-400">
-                  {company.managingDirectorFocus || 'Managing Director'}
-                </p>
+            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-halcon-deep/92 backdrop-blur-md border border-steel-300/25 rounded-xl px-5 py-4 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-steel-300 font-semibold">
+                    {company.chairmanTitle || 'Chairman / CEO'}
+                  </p>
+                  <p className="text-sm font-bold text-white mt-0.5">
+                    {company.chairman || 'Engr. Joel O. Onyemelukwe, FNSE'}
+                  </p>
+                </div>
+                <span className="inline-block self-start sm:self-center px-2.5 py-1 rounded-full bg-halcon-blue/80 text-[10px] font-bold uppercase tracking-wider text-white">
+                  Category D
+                </span>
               </div>
-              <div className="text-right shrink-0">
-                <p className="text-xs uppercase tracking-[0.14em] text-steel-300">Head Office</p>
-                <p className="text-xs font-medium text-white mt-0.5">Enugu, Nigeria</p>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-steel-300 font-semibold">
+                    {company.managingDirectorFocus || 'Managing Director'}
+                  </p>
+                  <p className="text-sm font-semibold text-white mt-0.5">
+                    {company.managingDirector}
+                  </p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-steel-300">Offices</p>
+                  <p className="text-xs font-medium text-white mt-0.5">Enugu HQ &amp; Abuja FCT</p>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Story + Embedded 6-Stat Grid */}
+          {/* Right Column: Chairman's Message / Heritage + Embedded 6-Stat Grid */}
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-steel-300 mb-3">
               {story.eyebrow}
@@ -86,6 +98,30 @@ export default function StoryMetrics() {
             </div>
           </div>
         </div>
+
+        {/* Commended Institutional Clients Strip (from Chairman's Message) */}
+        {prestigiousClients && prestigiousClients.length > 0 && (
+          <div className="mt-16 pt-10 border-t border-white/15">
+            <div className="text-center mb-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-steel-300">
+                Trusted &amp; Commended for Satisfactory Service By
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {prestigiousClients.map((client) => (
+                <div
+                  key={client}
+                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 flex items-center gap-3 hover:bg-white/10 transition-colors"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-steel-300 shrink-0" />
+                  <span className="text-xs sm:text-sm font-medium text-steel-100 leading-snug">
+                    {client}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

@@ -3,16 +3,34 @@ export const COMPANY_INFO = {
   fullName: 'Halcon Engineering Associates Limited',
   acronym: 'HEAL',
   tagline: 'Engineers & Builders',
+  specialization: 'Major Construction Works and Engineering',
   established: '1974',
+  commenced: '1975',
+  registrationBadge: 'Federal Ministry of Works — Category D',
+  chairman: 'Engr. Joel O. Onyemelukwe, FNSE',
+  chairmanTitle: 'Chairman / CEO',
   managingDirector: 'Engr. Nnanyelugo Onyemelukwe',
-  mdTitle: 'Managing Director',
-  email: 'admin@halconengineering.com',
-  address: 'Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, P.M.B. 01552, Enugu 400102, Nigeria',
-  shortAddress: 'Enugu - Abakaliki Rd, Independence Layout Phase II, Enugu 400102',
-  phone: '+234-42-551418',
-  phoneHref: 'tel:+23442551418',
+  managingDirectorFocus: 'Managing Director',
+  address: 'Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State, Nigeria',
+  shortAddress: 'Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State',
+  satelliteOffice: 'Abuja Satellite Office, Federal Capital Territory (FCT), Nigeria',
+  phone: '08033097772',
+  phoneHref: 'tel:+2348033097772',
+  email: 'halconengineeringassociatesltd@gmail.com',
+  secondaryEmail: 'rojelnigeria@gmail.com',
   disciplines: ['Civil', 'Mechanical', 'Electrical', 'Industrial', 'Marine & Construction'],
 }
+
+export const PRESTIGIOUS_CLIENTS = [
+  'Federal Ministries of Works & Housing',
+  'The Presidency (Presidential Task Forces)',
+  'Central Bank of Nigeria (CBN)',
+  'Shell Petroleum Development Corporation (SPDC)',
+  'University of Nigeria',
+  'Nigeria Industrial Development Bank',
+  'Nigerian Army',
+  'Coca-Cola Bottling Company of Nigeria',
+]
 
 export const IDENTITY_CARDS = [
   {
@@ -20,59 +38,61 @@ export const IDENTITY_CARDS = [
     title: 'Our Vision',
     icon: 'eye',
     description:
-      'To be Nigeria’s premier civil, industrial, and marine engineering partner — delivering resilient infrastructure that elevates communities and stands the test of time.',
+      'To utilize advances in modern engineering technology to deliver high-specification civil, building, and mega infrastructure projects in every part of Nigeria.',
   },
   {
     id: 'mission',
     title: 'Our Mission',
     icon: 'compass',
     description:
-      'We engineer and construct high-integrity civil, structural, and EPC projects with technical rigor, safety discipline, and enduring value from concept to commissioning.',
+      'To execute major construction works and engineering projects with technical excellence, fiscal discipline, and timely delivery of quality work that earns lasting client commendation.',
   },
   {
     id: 'values',
     title: 'Our Core Values',
     icon: 'award',
     bullets: [
-      'Engineering Precision & Safety',
-      'Honesty & Accountability',
-      'Technical Mastery & Timely Delivery',
+      'Engineering Excellence & Category D Standards',
+      'Fiscal Discipline & Integrity',
+      'Timely Delivery of Quality Work',
     ],
   },
 ]
 
 export const VALUE_PROPOSITIONS = [
-  { id: 'heritage', label: '50+ Years Heritage', icon: 'landmark' },
-  { id: 'epc', label: 'Full Turnkey EPC', icon: 'layers' },
-  { id: 'precision', label: 'Structural Precision', icon: 'ruler' },
+  { id: 'heritage', label: 'CAC Registered 1974', icon: 'landmark' },
+  { id: 'epc', label: 'Category D Works', icon: 'layers' },
+  { id: 'precision', label: 'Major Civil Works', icon: 'ruler' },
   { id: 'terrain', label: 'Onshore & Marine', icon: 'anchor' },
-  { id: 'quality', label: 'Enduring Quality', icon: 'shield' },
+  { id: 'quality', label: 'Commended Delivery', icon: 'shield' },
 ]
 
 export const STORY_METRICS = [
-  { value: '1974', label: 'Year Incorporated', icon: 'calendar' },
-  { value: '17', label: 'Core Competences', icon: 'clipboard' },
-  { value: '5', label: 'Engineering Disciplines', icon: 'cpu' },
-  { value: '50+', label: 'Years of Heritage', icon: 'award' },
-  { value: '3', label: 'Terrains: Land, Swamp & Offshore', icon: 'globe' },
-  { value: '100%', label: 'Turnkey EPC Capability', icon: 'hard-hat' },
+  { value: '1974', label: 'CAC Incorporated', icon: 'calendar' },
+  { value: '1975', label: 'Operations Commenced', icon: 'award' },
+  { value: 'Cat. D', label: 'Fed. Ministry of Works', icon: 'clipboard' },
+  { value: '17', label: 'Core Competences', icon: 'cpu' },
+  { value: '2 Hubs', label: 'Enugu HQ & Abuja FCT', icon: 'globe' },
+  { value: '100%', label: 'Major Construction & EPC', icon: 'hard-hat' },
 ]
 
 export const FEATURED_CATEGORIES = [
   {
     id: 'civil-roads',
     title: 'Civil, Roads & Bridges',
-    tag: 'Infrastructure',
-    location: 'Enugu & Nationwide',
-    subtitle: 'Highways, bridges, hydraulic structures, drainage culverts & irrigation channels.',
+    tag: 'Category D Infrastructure',
+    location: 'Enugu, Abuja & Nationwide',
+    frameColor: '#13489C',
+    subtitle: 'Road highways, bridges, hydraulic structures, drainage culverts & irrigation channels.',
     image: './images/cat-civil-roads.jpg',
     filterKey: 'civil',
   },
   {
     id: 'marine-oil',
     title: 'Marine, Foundations & Oil/Gas',
-    tag: 'Coastal & Energy',
+    tag: 'Marine & Energy',
     location: 'Onshore, Swamp & Offshore',
+    frameColor: '#0B2A5E',
     subtitle: 'Deep piling, jetties, shoreline protection, dredging, swamp drilling pads & flowlines.',
     image: './images/cat-marine-oil.jpg',
     filterKey: 'marine',
@@ -80,8 +100,9 @@ export const FEATURED_CATEGORIES = [
   {
     id: 'buildings-epc',
     title: 'Buildings, Steel & EPC',
-    tag: 'Turnkey EPC',
-    location: 'Commercial & Industrial',
+    tag: 'Major Construction',
+    location: 'Nationwide Nigeria',
+    frameColor: '#334155',
     subtitle: 'High-rise offices, factories, structural steel fabrication, waste plants & turnkey EPC.',
     image: './images/cat-buildings-epc.jpg',
     filterKey: 'epc',
@@ -116,141 +137,156 @@ export const CORE_COMPETENCES = [
   { number: 17, title: 'EPC contract services', category: 'epc' },
 ]
 
-export const PAST_PROJECTS = [
+export const PAST_PROJECTS_ARCHIVE = [
   {
     id: 'proj-1',
-    title: 'Arterial Highway & Concrete Bridge Span',
+    title: 'Enugu Arterial Arch Bridge & Highway Works',
     category: 'Civil & Bridges',
-    location: 'Enugu – Abakaliki Corridor',
-    image: './images/cat-civil-roads.jpg',
-    description: 'Reinforced concrete bridge abutments, multi-lane highway pavement, and stormwater drainage culverts.',
+    location: 'Enugu State',
+    image: './images/hero-bridge.jpg',
+    description:
+      'Reinforced concrete and structural steel bridge span with multi-lane highway approaches, storm drainage, and Category D load-tested foundations.',
   },
   {
     id: 'proj-2',
-    title: 'Shoreline Protection & Deep Jetty Piling',
+    title: 'Coastal Shoreline Protection & Deep Jetty Piling',
     category: 'Marine & Foundations',
-    location: 'Niger Delta Coastal Zone',
+    location: 'Niger Delta',
     image: './images/cat-marine-oil.jpg',
-    description: 'Heavy-duty sheet piling, dredging works, and coastal erosion protection engineered for tidal loads.',
+    description:
+      'Heavy-duty deep foundation piling, shoreline erosion defense, and structural steel marine jetty assembly for multinational energy logistics.',
   },
   {
     id: 'proj-3',
-    title: 'Commercial High-Rise & Steel Industrial Bay',
+    title: 'Institutional High-Rise & Structural Steel Complex',
     category: 'Buildings & Steel',
-    location: 'Independence Layout, Enugu',
+    location: 'Enugu & Abuja FCT',
     image: './images/cat-buildings-epc.jpg',
-    description: 'Turnkey structural steel fabrication, modern office tower construction, and full MEP commissioning.',
+    description:
+      'Turnkey multi-story institutional office complex and fabricated structural steel facility built to federal engineering specifications.',
   },
   {
     id: 'proj-4',
-    title: 'Overhead Reservoir & Turnkey EPC Facility',
-    category: 'EPC & Energy',
-    location: 'South-East & Rivers Corridor',
+    title: 'Industrial EPC Overhead Reservoirs & Flowlines',
+    category: 'Oil, Gas & EPC',
+    location: 'Onshore / Swamp Terrain',
     image: './images/showcase-epc.jpg',
-    description: 'Rigid drilling pad preparation, overhead concrete storage reservoir, flowlines, and waste treatment systems.',
+    description:
+      'Rigid hard-standing drilling pad, elevated concrete storage reservoirs, steel pipeline hook-ups, and environmental containment bunds.',
   },
 ]
 
-export const OFFICES = [
+export const OFFICES_LIST = [
   {
     id: 'enugu-hq',
     name: 'Enugu Head Office',
-    isPrimary: true,
-    address: 'Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, P.M.B. 01552, Enugu 400102, Nigeria',
-    phone: '+234-42-551418',
+    isHeadOffice: true,
+    address: 'Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State, Nigeria',
+    phone: '08033097772',
     hours: 'Mon – Fri: 8:00 AM – 5:00 PM (WAT)',
-    theme: 'navy',
+    theme: 'dark',
+  },
+  {
+    id: 'abuja-satellite',
+    name: 'Abuja Satellite Office',
+    isHeadOffice: false,
+    address: 'Federal Capital Territory (FCT), Abuja, Nigeria',
+    phone: '08033097772',
+    hours: 'Mon – Fri: 8:00 AM – 5:00 PM (WAT)',
+    theme: 'light',
   },
 ]
 
 export const FAQ_ITEMS = [
   {
     id: 1,
-    question: 'What engineering and construction services does Halcon Engineering Associates Ltd provide?',
+    question: 'What is HALCON Engineering Associates Limited’s area of specialization?',
     answer:
-      'Halcon Engineering Associates Limited (HEAL) delivers comprehensive civil, mechanical, electrical, industrial, and marine engineering solutions. Our 17 core competences span road and bridge construction, deep and shallow foundation piling, jetties, shoreline protection, dredging, high-rise commercial and residential buildings, structural steel fabrication, oil & gas drilling location preparation, flowline installation, environmental engineering, and full EPC contract services.',
+      'HALCON specializes in Major Construction Works and Engineering — an indigenous firm of Nigerian Engineers registered with the Corporate Affairs Commission since 1974 (commenced operations in 1975). Our 17 core competences cover road highways, bridges, buildings, deep and shallow foundation piling, jetties, shoreline protection, dredging, structural steel fabrication, oil & gas drilling location preparation, environmental engineering, and turnkey EPC contracts.',
     defaultOpen: true,
   },
   {
     id: 2,
-    question: 'Where is Halcon Engineering Associates Ltd headquartered?',
+    question: 'What government and institutional registration categories does HALCON hold?',
     answer:
-      'Our head office is located along Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, Enugu 400102, Nigeria. From our Enugu engineering base, we mobilize specialized teams and heavy equipment across Nigeria for onshore, swamp, and offshore infrastructure projects.',
+      'HALCON is registered with the registration boards of the Government of the Federal Republic of Nigeria in the highest category for civil engineering and building contract works — specifically Category D with the Federal Ministry of Works, as well as with State Governments, Federal Parastatals, and multinational oil prospecting companies in their highest categories.',
     defaultOpen: true,
   },
   {
     id: 3,
-    question: 'Does Halcon handle complex swamp, marine, and offshore projects?',
+    question: 'Where are HALCON’s offices located?',
     answer:
-      'Yes. We specialize in challenging terrains including land, swamp, and offshore environments — executing shoreline protection, dredging works, deep piling and jetty foundations, swamp oil drilling location preparation, structural steel fabrication, and offshore/onshore plant machinery installation and hook-ups.',
+      'Our Head Office is at Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State, Nigeria, and we maintain a Satellite Office in Abuja, Federal Capital Territory (FCT). Our equipment and personnel resources are positioned to execute major civil engineering and mega projects in any part of Nigeria.',
     defaultOpen: false,
   },
   {
     id: 4,
-    question: 'Can Halcon execute full turnkey EPC contracts from design to commissioning?',
+    question: 'Which major institutions have commended HALCON’s executed works?',
     answer:
-      'Absolutely. Our Engineering, Procurement, and Construction (EPC) division manages every phase of delivery — from architectural and structural design, materials procurement, and civil construction to mechanical/electrical installation, waste treatment plant setup, and ongoing facility management.',
+      'Since commencing operations in 1975, HALCON has executed road, building, and engineering projects with commendations for satisfactory service from the Federal Ministries of Works and Housing, The Presidency (Presidential Task Forces), Central Bank of Nigeria, Shell Petroleum Development Corporation, University of Nigeria, Nigeria Industrial Development Bank, the Nigerian Army, and Coca-Cola Bottling Company of Nigeria.',
     defaultOpen: false,
   },
   {
     id: 5,
-    question: 'How do you ensure structural integrity and environmental compliance?',
+    question: 'Does HALCON handle complex swamp, marine, and offshore projects?',
     answer:
-      'Every project is executed under strict civil and structural engineering standards, geotechnical verification, and dedicated environmental engineering protocols — including oil spill bunds, rigid waste pits, hydraulic drainage control, and certified waste treatment and management systems.',
+      'Yes. We execute shoreline protection, dredging works, deep piling and jetty foundations, land and swamp oil drilling location preparation, rigid hard-standing drilling pads, structural steel fabrication, and onshore/offshore plant machinery installation and flowline hook-ups.',
     defaultOpen: false,
   },
   {
     id: 6,
-    question: 'How can we request a project proposal or site inspection?',
+    question: 'How can we contact HALCON or request a project proposal?',
     answer:
-      'You can click "Request a Quote" anywhere on this page to submit your project scope, or call our Enugu office directly on +234-42-551418. Our engineering team will review your requirements and schedule a technical consultation or site assessment.',
+      'Click "Request a Quote" anywhere on this website, call us directly on 08033097772, or email halconengineeringassociatesltd@gmail.com / rojelnigeria@gmail.com. Our engineering team will review your project brief promptly.',
     defaultOpen: false,
   },
 ]
 
 export const DEFAULT_SITE_CONTENT = {
   company: { ...COMPANY_INFO },
+  prestigiousClients: PRESTIGIOUS_CLIENTS,
   hero: {
-    badge: 'Est. 1974 • Enugu, Nigeria • Engineers & Builders',
-    headline: 'Engineering Infrastructure',
-    headlineAccent: 'That Endures',
+    eyebrow: 'CAC Reg. 1974 • Category D Fed. Ministry of Works • Major Construction Works',
+    headline: 'Major Construction Works',
+    headlineAccent: '& Engineering Excellence',
     subtitle:
-      'Halcon Engineering Associates Limited delivers civil, mechanical, electrical, industrial, and marine construction excellence — from highways and bridges to complex onshore, swamp, and offshore EPC infrastructure.',
+      'HALCON Engineering Associates Limited is an indigenous firm of Nigerian Engineers delivering road highways, bridges, high-rise buildings, marine works, and turnkey EPC mega projects across Nigeria since 1974.',
     highlights: [
-      'Civil & Structural Works',
-      'Roads, Bridges & Jetties',
-      'Turnkey EPC & Oil/Gas Infrastructure',
+      'Federal Ministry of Works — Category D',
+      'Enugu Head Office & Abuja Satellite Office',
+      'Commended by CBN, Shell (SPDC) & Federal Ministries',
     ],
   },
   identityCards: IDENTITY_CARDS,
   valuePropositions: VALUE_PROPOSITIONS,
   story: {
-    eyebrow: 'Our Story',
-    heading: 'Decades of Multidisciplinary Engineering Excellence Since 1974',
+    eyebrow: "Chairman's Message & Heritage",
+    heading: 'Indigenous Engineering Excellence & Fiscal Discipline Since 1974',
     paragraphs: [
-      'Incorporated in 1974 and headquartered along Km. 8, Enugu–Abakaliki Road, Independence Layout Phase II, Enugu, Halcon Engineering Associates Limited (HEAL) has built an enduring reputation in civil, mechanical, electrical, industrial, and marine construction engineering across Nigeria.',
-      'From arterial highways, reinforced concrete bridges, and deep foundation piling to shoreline protection, dredging, hydraulic drainage structures, and high-rise commercial facilities, our teams deliver infrastructure engineered for long-term structural performance.',
-      'In the energy and industrial sectors, we execute land and swamp oil drilling location preparation, rigid hard-standing drilling pads, overhead storage reservoirs, structural steel fabrication, waste treatment plants, and full onshore/offshore flowline hook-ups.',
-      'Whether acting as specialist civil contractors or turnkey EPC partners, Halcon combines rigorous engineering design, environmental stewardship, and disciplined project management to turn complex briefs into lasting assets.',
+      'Registered in Nigeria with the Corporate Affairs Commission as a private limited liability company in 1974 and commencing operations in 1975, HALCON Engineering Associates Limited is an indigenous firm of Nigerian Engineers with expertise covering every aspect of civil engineering — with particular emphasis on road highways, buildings, and major construction works.',
+      'Headquartered at Km 8, Enugu-Abakaliki Expressway, Enugu with a Satellite Office in Abuja (FCT), HALCON is registered with the Government of the Federal Republic of Nigeria in the highest category for civil engineering and building contract works — Category D with the Federal Ministry of Works — as well as with State Governments, Federal Parastatals, and multinational oil prospecting companies in the highest categories.',
+      'HALCON has successfully executed road, building, and engineering projects for the Federal Ministries of Works and Housing, The Presidency (through Presidential Task Forces), Central Bank of Nigeria, Shell Petroleum Development Corporation, University of Nigeria, Nigeria Industrial Development Bank, the Nigerian Army, and Coca-Cola Bottling Company of Nigeria — earning commendations for satisfactory service from all.',
+      'Backed by fiscal discipline, strong banking relationships, and modern engineering technologies, HALCON is positioned to execute high-specification and mega construction projects in any part of Nigeria.',
     ],
   },
   metrics: STORY_METRICS,
-  showcaseHeader: {
+  showcaseSection: {
     eyebrow: 'Our Core Disciplines',
-    title: 'Discover The Engineering Capabilities We Deliver',
+    heading: 'Major Construction Works & Engineering Capabilities',
     subtitle:
-      'Civil, mechanical, electrical, industrial, and marine construction solutions engineered for demanding environments.',
+      'Equipped in plant, machinery, and engineering personnel to undertake any level of civil, building, marine, and EPC work in Nigeria.',
   },
   featuredCategories: FEATURED_CATEGORIES,
   competences: CORE_COMPETENCES,
-  pastProjects: PAST_PROJECTS,
+  pastProjects: PAST_PROJECTS_ARCHIVE,
+  showRegionalOffices: true,
+  offices: OFFICES_LIST,
+  faqs: FAQ_ITEMS,
   showcaseBanner: {
-    badge: 'Turnkey EPC & Industrial Delivery',
-    title: 'Built for Complexity. Engineered for Longevity.',
+    badge: 'Category D • Major Construction & EPC',
+    heading: 'Built for High-Specification & Mega Projects.',
     subtitle:
-      'From rigid hard-standing drilling pads and overhead reservoirs to structural steel fabrication and complete plant hook-ups, Halcon executes mission-critical projects safely and on schedule.',
+      'From federal highways, bridges, and institutional buildings to rigid drilling pads, overhead reservoirs, and structural steel fabrication, HALCON delivers quality work on schedule.',
     ctaLabel: 'Schedule a Site Consultation',
   },
-  offices: OFFICES,
-  faqs: FAQ_ITEMS,
 }

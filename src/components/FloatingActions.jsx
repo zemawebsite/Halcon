@@ -1,13 +1,17 @@
 import React from 'react'
 import { Phone, MessageSquare } from 'lucide-react'
-import { COMPANY_INFO } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 export default function FloatingActions({ onOpenQuote }) {
+  const { content } = useSiteContent()
+  const phone = content.company.phone || '08033097772'
+  const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
+
   return (
     <div className="fixed bottom-6 right-5 z-40 flex flex-col items-end gap-3">
       <a
-        href={COMPANY_INFO.phoneHref}
-        title={`Call ${COMPANY_INFO.phone}`}
+        href={phoneHref}
+        title={`Call ${phone}`}
         aria-label="Call Halcon Engineering"
         className="w-12 h-12 rounded-full bg-steel-800 hover:bg-steel-900 text-white shadow-lg flex items-center justify-center transition-transform duration-300 hover:scale-110 border border-white/15"
       >

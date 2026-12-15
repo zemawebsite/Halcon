@@ -20,7 +20,7 @@
     "ALLOWED_ORIGIN": "*",
     "PRIMARY_ADMIN_EMAIL": "admin@halconengineering.com",
     "PRIMARY_ADMIN_NAME": "Engr. Nnanyelugo Onyemelukwe",
-    "NOTIFY_EMAIL": "admin@halconengineering.com",
+    "NOTIFY_EMAIL": "halconengineeringassociatesltd@gmail.com",
     "EMAIL_FROM": "HALCON Engineering <onboarding@resend.dev>",
     "VAPID_PUBLIC_KEY": "BMkj_SQIOiqTIU16_r2HVg15hMrosb_2ktkKkP_GJZvs6YLUxOyF04PdEiAMqr5Pu_CeHEtefTcGDrNu1v8-9lE"
   }

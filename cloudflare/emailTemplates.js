@@ -14,8 +14,8 @@ const BRAND = {
   logoUrl: 'https://zemawebsite.github.io/Halcon/icons/email-logo.png',
   siteUrl: 'https://zemawebsite.github.io/Halcon/',
   adminUrl: 'https://zemawebsite.github.io/Halcon/admin/',
-  address: 'Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, Enugu 400102, Nigeria',
-  phone: '+234-42-551418',
+  address: 'Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State, Nigeria',
+  phone: '08033097772',
 }
 
 function escapeHtml(str = '') {

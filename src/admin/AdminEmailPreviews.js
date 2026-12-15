@@ -24,7 +24,7 @@ function wrapPreview({ badge, title, bodyHtml }) {
     </div>
     <div style="background:#071D42;padding:14px 22px;color:#CBD5E1;font-size:11px;line-height:1.5;">
       <strong style="color:#FFFFFF;">HALCON Engineering Associates Limited</strong><br/>
-      Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, Enugu 400102 • Tel: +234-42-551418
+      Km 8, Enugu-Abakaliki Expressway, Enugu, Enugu State, Nigeria • Tel: 08033097772
     </div>
   </div>
 </body></html>`

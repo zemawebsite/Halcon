@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { ChevronDown, Menu, X, Phone } from 'lucide-react'
-import { COMPANY_INFO } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 export default function Navbar({ onOpenQuote }) {
+  const { content } = useSiteContent()
+  const company = content.company
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
 
@@ -123,11 +125,11 @@ export default function Navbar({ onOpenQuote }) {
           {/* Right CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href={COMPANY_INFO.phoneHref}
+              href={`tel:${(company.phone || '').replace(/[^+\d]/g, '')}`}
               className="text-xs font-medium text-steel-200 hover:text-white flex items-center gap-1.5 transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>{COMPANY_INFO.phone}</span>
+              <span>{company.phone}</span>
             </a>
             <button
               type="button"
