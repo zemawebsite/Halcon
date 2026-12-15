@@ -22,7 +22,7 @@ export default function ShowcaseBanner({ onOpenQuote }) {
               {banner.badge}
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight">
-              {banner.title}
+              {banner?.heading || banner?.title}
             </h2>
             <p className="mt-4 text-sm sm:text-base text-steel-200 leading-relaxed">
               {banner.subtitle}

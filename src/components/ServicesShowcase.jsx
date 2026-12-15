@@ -11,7 +11,9 @@ const FILTERS = [
 
 export default function ServicesShowcase() {
   const { content } = useSiteContent()
-  const { showcaseHeader, featuredCategories, competences } = content
+  const showcase = content.showcaseSection || content.showcaseHeader || {}
+  const featuredCategories = content.featuredCategories || []
+  const competences = content.competences || []
   const [activeFilter, setActiveFilter] = useState('all')
 
   const filteredCompetences =
@@ -30,12 +32,12 @@ export default function ServicesShowcase() {
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-halcon-blue">
-            {showcaseHeader.eyebrow}
+            {showcase.eyebrow || 'Our Core Disciplines'}
           </p>
           <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-steel-900">
-            {showcaseHeader.title}
+            {showcase.heading || showcase.title || 'Major Construction Works & Engineering Capabilities'}
           </h2>
-          <p className="mt-3 text-sm text-steel-500">{showcaseHeader.subtitle}</p>
+          <p className="mt-3 text-sm text-steel-500">{showcase.subtitle || ''}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-20">
