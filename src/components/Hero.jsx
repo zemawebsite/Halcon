@@ -9,7 +9,7 @@ export default function Hero() {
       {/* Full-bleed Architectural Engineering Backdrop with subtle cinematic motion */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-bridge.jpg"
+          src="./images/hero-bridge.jpg"
           alt="HALCON Civil Engineering Bridge and Highway Infrastructure"
           className="w-full h-full object-cover object-center animate-hero-pan"
         />

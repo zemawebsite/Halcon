@@ -23,7 +23,7 @@ export default function StoryMetrics() {
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[3/4] max-h-[640px] w-full">
               <img
-                src="/images/story-engineer.jpg"
+                src="./images/story-engineer.jpg"
                 alt="Halcon Civil Engineer overseeing modern high-rise construction"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />

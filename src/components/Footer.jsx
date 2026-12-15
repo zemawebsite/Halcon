@@ -16,7 +16,7 @@ export default function Footer({ onOpenQuote }) {
           {/* Column 1: Brand & Socials */}
           <div>
             <img
-              src="/halcon-logo.png"
+              src="./halcon-logo.png"
               alt="HALCON Engineers & Builders"
               className="h-12 w-auto object-contain rounded-md shadow-md mb-5"
             />

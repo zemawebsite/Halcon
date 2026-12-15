@@ -27,7 +27,7 @@ export default function Navbar({ onOpenQuote }) {
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 group shrink-0">
             <img
-              src="/halcon-logo.png"
+              src="./halcon-logo.png"
               alt="HALCON Engineers & Builders"
               className="h-11 sm:h-12 w-auto object-contain rounded-md shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
             />
