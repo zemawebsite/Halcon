@@ -1,6 +1,6 @@
 import React from 'react'
 import { Calendar, ClipboardCheck, Cpu, Award, Globe, HardHat } from 'lucide-react'
-import { COMPANY_INFO, STORY_METRICS } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 const ICONS = {
   calendar: Calendar,
@@ -12,6 +12,9 @@ const ICONS = {
 }
 
 export default function StoryMetrics() {
+  const { content } = useSiteContent()
+  const { company, story, metrics } = content
+
   return (
     <section
       id="our-story"
@@ -28,18 +31,19 @@ export default function StoryMetrics() {
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
-            {/* Architectural Silver Caption Badge */}
             <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-halcon-deep/90 backdrop-blur-md border border-steel-300/20 rounded-xl px-5 py-4 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] text-steel-300 font-semibold">
                   Leadership
                 </p>
                 <p className="text-sm font-semibold text-white mt-0.5">
-                  {COMPANY_INFO.managingDirector}
+                  {company.managingDirector}
                 </p>
-                <p className="text-xs text-steel-400">Managing Director</p>
+                <p className="text-xs text-steel-400">
+                  {company.managingDirectorFocus || 'Managing Director'}
+                </p>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <p className="text-xs uppercase tracking-[0.14em] text-steel-300">Head Office</p>
                 <p className="text-xs font-medium text-white mt-0.5">Enugu, Nigeria</p>
               </div>
@@ -49,45 +53,21 @@ export default function StoryMetrics() {
           {/* Right Column: Story + Embedded 6-Stat Grid */}
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-steel-300 mb-3">
-              Our Story
+              {story.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white leading-snug mb-6">
-              Decades of Multidisciplinary Engineering Excellence Since 1974
+              {story.heading}
             </h2>
 
             <div className="space-y-4 text-sm sm:text-[15px] text-steel-200 leading-relaxed text-justify">
-              <p>
-                Incorporated in 1974 and headquartered along Km. 8, Enugu–Abakaliki Road,
-                Independence Layout Phase II, Enugu,{' '}
-                <strong className="text-white font-semibold">
-                  Halcon Engineering Associates Limited (HEAL)
-                </strong>{' '}
-                has built an enduring reputation in civil, mechanical, electrical, industrial,
-                and marine construction engineering across Nigeria.
-              </p>
-              <p>
-                From arterial highways, reinforced concrete bridges, and deep foundation piling to
-                shoreline protection, dredging, hydraulic drainage structures, and high-rise
-                commercial facilities, our teams deliver infrastructure engineered for long-term
-                structural performance.
-              </p>
-              <p>
-                In the energy and industrial sectors, we execute land and swamp oil drilling
-                location preparation, rigid hard-standing drilling pads, overhead storage
-                reservoirs, structural steel fabrication, waste treatment plants, and full
-                onshore/offshore flowline hook-ups.
-              </p>
-              <p>
-                Whether acting as specialist civil contractors or turnkey EPC partners, Halcon
-                combines rigorous engineering design, environmental stewardship, and disciplined
-                project management to turn complex briefs into lasting assets.
-              </p>
+              {(story.paragraphs || []).map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
             </div>
 
-            {/* Embedded 6-Stat Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 mt-10 pt-8 border-t border-white/15">
-              {STORY_METRICS.map((stat) => {
-                const IconComponent = ICONS[stat.icon]
+              {(metrics || []).map((stat) => {
+                const IconComponent = ICONS[stat.icon] || Award
                 return (
                   <div
                     key={stat.label}

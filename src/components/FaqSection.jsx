@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { FAQ_ITEMS } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 export default function FaqSection() {
-  const [openIds, setOpenIds] = useState(
-    FAQ_ITEMS.filter((item) => item.defaultOpen).map((item) => item.id),
+  const { content } = useSiteContent()
+  const faqs = content.faqs || []
+  const [openIds, setOpenIds] = useState(() =>
+    faqs.filter((item) => item.defaultOpen).map((item) => item.id),
   )
 
   const toggleItem = (id) => {
@@ -16,7 +18,6 @@ export default function FaqSection() {
   return (
     <section id="faq" className="bg-steel-50 py-16 border-t border-steel-200/70">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-        {/* Header with signature Caveat script eyebrow (in Halcon cobalt blue) */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="font-script text-3xl sm:text-4xl font-bold text-halcon-blue tracking-wide">
             FREQUENTLY ASKED QUESTIONS
@@ -27,9 +28,8 @@ export default function FaqSection() {
           </p>
         </div>
 
-        {/* 2-Column FAQ Accordion Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-          {FAQ_ITEMS.map((item) => {
+          {faqs.map((item) => {
             const isOpen = openIds.includes(item.id)
             return (
               <div

@@ -5,6 +5,8 @@ export const COMPANY_INFO = {
   tagline: 'Engineers & Builders',
   established: '1974',
   managingDirector: 'Engr. Nnanyelugo Onyemelukwe',
+  mdTitle: 'Managing Director',
+  email: 'admin@halconengineering.com',
   address: 'Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, P.M.B. 01552, Enugu 400102, Nigeria',
   shortAddress: 'Enugu - Abakaliki Rd, Independence Layout Phase II, Enugu 400102',
   phone: '+234-42-551418',
@@ -60,6 +62,8 @@ export const FEATURED_CATEGORIES = [
   {
     id: 'civil-roads',
     title: 'Civil, Roads & Bridges',
+    tag: 'Infrastructure',
+    location: 'Enugu & Nationwide',
     subtitle: 'Highways, bridges, hydraulic structures, drainage culverts & irrigation channels.',
     image: './images/cat-civil-roads.jpg',
     filterKey: 'civil',
@@ -67,6 +71,8 @@ export const FEATURED_CATEGORIES = [
   {
     id: 'marine-oil',
     title: 'Marine, Foundations & Oil/Gas',
+    tag: 'Coastal & Energy',
+    location: 'Onshore, Swamp & Offshore',
     subtitle: 'Deep piling, jetties, shoreline protection, dredging, swamp drilling pads & flowlines.',
     image: './images/cat-marine-oil.jpg',
     filterKey: 'marine',
@@ -74,6 +80,8 @@ export const FEATURED_CATEGORIES = [
   {
     id: 'buildings-epc',
     title: 'Buildings, Steel & EPC',
+    tag: 'Turnkey EPC',
+    location: 'Commercial & Industrial',
     subtitle: 'High-rise offices, factories, structural steel fabrication, waste plants & turnkey EPC.',
     image: './images/cat-buildings-epc.jpg',
     filterKey: 'epc',
@@ -106,6 +114,53 @@ export const CORE_COMPETENCES = [
     category: 'marine',
   },
   { number: 17, title: 'EPC contract services', category: 'epc' },
+]
+
+export const PAST_PROJECTS = [
+  {
+    id: 'proj-1',
+    title: 'Arterial Highway & Concrete Bridge Span',
+    category: 'Civil & Bridges',
+    location: 'Enugu – Abakaliki Corridor',
+    image: './images/cat-civil-roads.jpg',
+    description: 'Reinforced concrete bridge abutments, multi-lane highway pavement, and stormwater drainage culverts.',
+  },
+  {
+    id: 'proj-2',
+    title: 'Shoreline Protection & Deep Jetty Piling',
+    category: 'Marine & Foundations',
+    location: 'Niger Delta Coastal Zone',
+    image: './images/cat-marine-oil.jpg',
+    description: 'Heavy-duty sheet piling, dredging works, and coastal erosion protection engineered for tidal loads.',
+  },
+  {
+    id: 'proj-3',
+    title: 'Commercial High-Rise & Steel Industrial Bay',
+    category: 'Buildings & Steel',
+    location: 'Independence Layout, Enugu',
+    image: './images/cat-buildings-epc.jpg',
+    description: 'Turnkey structural steel fabrication, modern office tower construction, and full MEP commissioning.',
+  },
+  {
+    id: 'proj-4',
+    title: 'Overhead Reservoir & Turnkey EPC Facility',
+    category: 'EPC & Energy',
+    location: 'South-East & Rivers Corridor',
+    image: './images/showcase-epc.jpg',
+    description: 'Rigid drilling pad preparation, overhead concrete storage reservoir, flowlines, and waste treatment systems.',
+  },
+]
+
+export const OFFICES = [
+  {
+    id: 'enugu-hq',
+    name: 'Enugu Head Office',
+    isPrimary: true,
+    address: 'Km. 8, Enugu - Abakaliki Road, Independence Layout Phase II, P.M.B. 01552, Enugu 400102, Nigeria',
+    phone: '+234-42-551418',
+    hours: 'Mon – Fri: 8:00 AM – 5:00 PM (WAT)',
+    theme: 'navy',
+  },
 ]
 
 export const FAQ_ITEMS = [
@@ -152,3 +207,50 @@ export const FAQ_ITEMS = [
     defaultOpen: false,
   },
 ]
+
+export const DEFAULT_SITE_CONTENT = {
+  company: { ...COMPANY_INFO },
+  hero: {
+    badge: 'Est. 1974 • Enugu, Nigeria • Engineers & Builders',
+    headline: 'Engineering Infrastructure',
+    headlineAccent: 'That Endures',
+    subtitle:
+      'Halcon Engineering Associates Limited delivers civil, mechanical, electrical, industrial, and marine construction excellence — from highways and bridges to complex onshore, swamp, and offshore EPC infrastructure.',
+    highlights: [
+      'Civil & Structural Works',
+      'Roads, Bridges & Jetties',
+      'Turnkey EPC & Oil/Gas Infrastructure',
+    ],
+  },
+  identityCards: IDENTITY_CARDS,
+  valuePropositions: VALUE_PROPOSITIONS,
+  story: {
+    eyebrow: 'Our Story',
+    heading: 'Decades of Multidisciplinary Engineering Excellence Since 1974',
+    paragraphs: [
+      'Incorporated in 1974 and headquartered along Km. 8, Enugu–Abakaliki Road, Independence Layout Phase II, Enugu, Halcon Engineering Associates Limited (HEAL) has built an enduring reputation in civil, mechanical, electrical, industrial, and marine construction engineering across Nigeria.',
+      'From arterial highways, reinforced concrete bridges, and deep foundation piling to shoreline protection, dredging, hydraulic drainage structures, and high-rise commercial facilities, our teams deliver infrastructure engineered for long-term structural performance.',
+      'In the energy and industrial sectors, we execute land and swamp oil drilling location preparation, rigid hard-standing drilling pads, overhead storage reservoirs, structural steel fabrication, waste treatment plants, and full onshore/offshore flowline hook-ups.',
+      'Whether acting as specialist civil contractors or turnkey EPC partners, Halcon combines rigorous engineering design, environmental stewardship, and disciplined project management to turn complex briefs into lasting assets.',
+    ],
+  },
+  metrics: STORY_METRICS,
+  showcaseHeader: {
+    eyebrow: 'Our Core Disciplines',
+    title: 'Discover The Engineering Capabilities We Deliver',
+    subtitle:
+      'Civil, mechanical, electrical, industrial, and marine construction solutions engineered for demanding environments.',
+  },
+  featuredCategories: FEATURED_CATEGORIES,
+  competences: CORE_COMPETENCES,
+  pastProjects: PAST_PROJECTS,
+  showcaseBanner: {
+    badge: 'Turnkey EPC & Industrial Delivery',
+    title: 'Built for Complexity. Engineered for Longevity.',
+    subtitle:
+      'From rigid hard-standing drilling pads and overhead reservoirs to structural steel fabrication and complete plant hook-ups, Halcon executes mission-critical projects safely and on schedule.',
+    ctaLabel: 'Schedule a Site Consultation',
+  },
+  offices: OFFICES,
+  faqs: FAQ_ITEMS,
+}

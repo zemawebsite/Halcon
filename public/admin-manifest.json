@@ -1,0 +1,24 @@
+{
+  "name": "HALCON Admin Portal",
+  "short_name": "HALCON Admin",
+  "description": "HALCON Engineering Associates Limited management & project alert portal",
+  "start_url": "/Halcon/admin/",
+  "scope": "/Halcon/admin/",
+  "display": "standalone",
+  "background_color": "#0B2A5E",
+  "theme_color": "#0B2A5E",
+  "icons": [
+    {
+      "src": "/Halcon/icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Halcon/icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

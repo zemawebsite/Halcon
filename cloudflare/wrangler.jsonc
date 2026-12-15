@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "halcon-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-15",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "halcon-db",
+      "database_id": "d0fc4aba-d3bd-4da9-ba57-e2d565723b27"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "*",
+    "PRIMARY_ADMIN_EMAIL": "admin@halconengineering.com",
+    "PRIMARY_ADMIN_NAME": "Engr. Nnanyelugo Onyemelukwe",
+    "NOTIFY_EMAIL": "admin@halconengineering.com",
+    "EMAIL_FROM": "HALCON Engineering <onboarding@resend.dev>",
+    "VAPID_PUBLIC_KEY": "BMkj_SQIOiqTIU16_r2HVg15hMrosb_2ktkKkP_GJZvs6YLUxOyF04PdEiAMqr5Pu_CeHEtefTcGDrNu1v8-9lE"
+  }
+}
