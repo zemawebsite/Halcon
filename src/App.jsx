@@ -12,7 +12,6 @@ import FaqSection from './components/FaqSection'
 import Footer from './components/Footer'
 import QuoteModal from './components/QuoteModal'
 import FloatingActions from './components/FloatingActions'
-import SiteTour from './components/SiteTour'
 
 export default function App() {
   const [quoteOpen, setQuoteOpen] = useState(false)
@@ -33,7 +32,6 @@ export default function App() {
         </main>
         <Footer onOpenQuote={() => setQuoteOpen(true)} />
         <FloatingActions onOpenQuote={() => setQuoteOpen(true)} />
-        <SiteTour />
         <QuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
       </div>
     </SiteContentProvider>

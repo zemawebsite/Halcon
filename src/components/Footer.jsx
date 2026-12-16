@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { MapPin, Phone, Clock, ArrowUpRight, Linkedin, Facebook, Globe, Mail, CheckCircle2 } from 'lucide-react'
+import { MapPin, Phone, Clock, ArrowUpRight, Mail, CheckCircle2 } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
 import { halconApi } from '../lib/api'
 
@@ -99,29 +99,6 @@ export default function Footer({ onOpenQuote }) {
                 <strong className="text-steel-200">Managing Director:</strong>{' '}
                 {company.managingDirector}
               </p>
-            </div>
-            <div className="flex items-center gap-3 mt-5">
-              <a
-                href="#home"
-                aria-label="Website"
-                className="w-9 h-9 rounded-full border border-steel-400/50 flex items-center justify-center text-steel-200 hover:bg-halcon-blue hover:border-halcon-blue hover:text-white transition-colors"
-              >
-                <Globe className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full border border-steel-400/50 flex items-center justify-center text-steel-200 hover:bg-halcon-blue hover:border-halcon-blue hover:text-white transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-full border border-steel-400/50 flex items-center justify-center text-steel-200 hover:bg-halcon-blue hover:border-halcon-blue hover:text-white transition-colors"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
             </div>
           </div>
 
@@ -237,9 +214,6 @@ export default function Footer({ onOpenQuote }) {
             </a>
             <a href="#competences" className="hover:text-white transition-colors">
               Core Competences
-            </a>
-            <a href="./admin/" className="hover:text-white transition-colors">
-              Staff Portal
             </a>
           </div>
         </div>
