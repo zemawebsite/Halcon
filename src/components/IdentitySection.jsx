@@ -24,7 +24,7 @@ export default function IdentitySection({ onOpenQuote }) {
           <button
             type="button"
             onClick={onOpenQuote}
-            className="bg-gradient-to-r from-halcon-blue via-halcon-light to-halcon-glow text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-halcon-blue/30 hover:shadow-xl hover:shadow-halcon-glow/35 hover:scale-[1.02] transition-all duration-300"
+            className="bg-gradient-to-r from-halcon-blue via-halcon-light to-halcon-glow text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
           >
             Book Appointment &amp; Consultation
           </button>

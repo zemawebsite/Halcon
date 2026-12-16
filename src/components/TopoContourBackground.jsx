@@ -15,10 +15,6 @@ export default function TopoContourBackground({ variant = 'default' }) {
         }`}
       />
 
-      {/* Soft drifting radial light pools */}
-      <div className="absolute -top-24 left-[10%] w-[420px] h-[420px] rounded-full bg-halcon-cyan/15 blur-3xl animate-topo-drift-slow" />
-      <div className="absolute bottom-[-80px] right-[8%] w-[460px] h-[460px] rounded-full bg-halcon-blue/10 blur-3xl animate-topo-drift-reverse" />
-
       {/* Layer 1: Wide flowing topographical elevation waves */}
       <svg
         viewBox="0 0 1440 720"

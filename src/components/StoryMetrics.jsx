@@ -45,7 +45,7 @@ export default function StoryMetrics() {
                     {company.chairman || 'Engr. Joel O. Onyemelukwe, FNSE'}
                   </p>
                 </div>
-                <span className="inline-block self-start sm:self-center px-3 py-1 rounded-full bg-gradient-to-r from-halcon-blue to-halcon-glow text-[10px] font-bold uppercase tracking-wider text-white shadow-md shadow-halcon-glow/25">
+                <span className="inline-block self-start sm:self-center px-3 py-1 rounded-full bg-gradient-to-r from-halcon-blue to-halcon-glow text-[10px] font-bold uppercase tracking-wider text-white">
                   Category D
                 </span>
               </div>
@@ -89,7 +89,7 @@ export default function StoryMetrics() {
                     key={stat.label}
                     className="bg-white/[0.06] hover:bg-white/[0.11] border border-halcon-cyan/20 hover:border-halcon-cyan/45 rounded-xl p-4 transition-all duration-300 backdrop-blur-sm"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-halcon-blue to-halcon-glow text-white flex items-center justify-center mb-3 shadow-md shadow-halcon-glow/20">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-halcon-blue to-halcon-glow text-white flex items-center justify-center mb-3">
                       <IconComponent className="w-5 h-5" />
                     </div>
                     <div className="text-2xl font-extrabold text-gradient-cyan tracking-tight">

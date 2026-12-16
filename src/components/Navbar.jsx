@@ -80,7 +80,7 @@ export default function Navbar({ onOpenQuote }) {
     <span
       className={`mt-1 h-1.5 rounded-full transition-all duration-300 ${
         isActive
-          ? 'w-5 bg-halcon-cyan shadow-[0_0_8px_#38BDF8] opacity-100'
+          ? 'w-5 bg-halcon-cyan opacity-100'
           : 'w-1.5 bg-halcon-cyan opacity-0'
       }`}
     />
@@ -290,7 +290,7 @@ export default function Navbar({ onOpenQuote }) {
             >
               <span>{link.label}</span>
               {activeNav === link.nav && (
-                <span className="h-2 w-2 rounded-full bg-halcon-cyan shadow-[0_0_8px_#38BDF8]" />
+                <span className="h-2 w-2 rounded-full bg-halcon-cyan" />
               )}
             </a>
           ))}
