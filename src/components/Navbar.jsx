@@ -2,18 +2,64 @@ import React, { useState, useEffect } from 'react'
 import { ChevronDown, Menu, X, Phone } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
 
+const SECTION_TO_NAV = [
+  { id: 'home', nav: 'home' },
+  { id: 'identity', nav: 'about' },
+  { id: 'value-proposition', nav: 'about' },
+  { id: 'our-story', nav: 'about' },
+  { id: 'disciplines', nav: 'services' },
+  { id: 'competences', nav: 'services' },
+  { id: 'standards', nav: 'standards' },
+  { id: 'projects', nav: 'projects' },
+  { id: 'faq', nav: 'faq' },
+  { id: 'contact', nav: 'contact' },
+]
+
 export default function Navbar({ onOpenQuote }) {
   const { content } = useSiteContent()
   const company = content.company
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
   const [scrolled, setScrolled] = useState(false)
+  const [activeNav, setActiveNav] = useState('home')
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const updateScrollState = () => {
+      const y = window.scrollY
+      setScrolled(y > 40)
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0)
+
+      // If near the very bottom of the page, highlight Contact
+      if (docHeight > 0 && y >= docHeight - 60) {
+        setActiveNav('contact')
+        return
+      }
+
+      // Find the last section whose top has scrolled past the sticky navbar offset
+      let current = 'home'
+      const offset = 150
+      for (const entry of SECTION_TO_NAV) {
+        const el = document.getElementById(entry.id)
+        if (el) {
+          const top = el.getBoundingClientRect().top
+          if (top <= offset) {
+            current = entry.nav
+          }
+        }
+      }
+      setActiveNav(current)
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    window.addEventListener('resize', updateScrollState, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateScrollState)
+      window.removeEventListener('resize', updateScrollState)
+    }
   }, [])
 
   const aboutLinks = [
@@ -29,6 +75,16 @@ export default function Navbar({ onOpenQuote }) {
     { label: 'Heavy Equipment, Marine & EPC', href: '#disciplines' },
     { label: 'All 17 Core Competences', href: '#competences' },
   ]
+
+  const ActiveDot = ({ isActive }) => (
+    <span
+      className={`mt-1 h-1.5 rounded-full transition-all duration-300 ${
+        isActive
+          ? 'w-5 bg-halcon-cyan shadow-[0_0_8px_#38BDF8] opacity-100'
+          : 'w-1.5 bg-halcon-cyan opacity-0'
+      }`}
+    />
+  )
 
   return (
     <header
@@ -48,14 +104,16 @@ export default function Navbar({ onOpenQuote }) {
           />
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation with Live Scroll-Spy Indicator */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-white">
           <a
             href="#home"
-            className="relative py-1 hover:text-halcon-cyan transition-colors flex flex-col items-center"
+            className={`relative py-1 flex flex-col items-center transition-colors ${
+              activeNav === 'home' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+            }`}
           >
             <span>Home</span>
-            <span className="mt-1 h-1.5 w-1.5 rounded-full bg-halcon-cyan shadow-[0_0_6px_#38BDF8]" />
+            <ActiveDot isActive={activeNav === 'home'} />
           </a>
 
           {/* About Us Dropdown */}
@@ -66,11 +124,16 @@ export default function Navbar({ onOpenQuote }) {
           >
             <button
               type="button"
-              className="flex items-center gap-1 py-1 hover:text-halcon-cyan transition-colors"
+              className={`flex flex-col items-center py-1 transition-colors ${
+                activeNav === 'about' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+              }`}
               onClick={() => setOpenDropdown(openDropdown === 'about' ? null : 'about')}
             >
-              <span>About Us</span>
-              <ChevronDown className="w-4 h-4 text-sky-200" />
+              <span className="flex items-center gap-1">
+                <span>About Us</span>
+                <ChevronDown className="w-4 h-4 text-sky-200" />
+              </span>
+              <ActiveDot isActive={activeNav === 'about'} />
             </button>
             {openDropdown === 'about' && (
               <div className="absolute left-0 top-full pt-2 w-60">
@@ -98,11 +161,16 @@ export default function Navbar({ onOpenQuote }) {
           >
             <button
               type="button"
-              className="flex items-center gap-1 py-1 hover:text-halcon-cyan transition-colors"
+              className={`flex flex-col items-center py-1 transition-colors ${
+                activeNav === 'services' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+              }`}
               onClick={() => setOpenDropdown(openDropdown === 'services' ? null : 'services')}
             >
-              <span>Services</span>
-              <ChevronDown className="w-4 h-4 text-sky-200" />
+              <span className="flex items-center gap-1">
+                <span>Services</span>
+                <ChevronDown className="w-4 h-4 text-sky-200" />
+              </span>
+              <ActiveDot isActive={activeNav === 'services'} />
             </button>
             {openDropdown === 'services' && (
               <div className="absolute left-0 top-full pt-2 w-64">
@@ -122,20 +190,44 @@ export default function Navbar({ onOpenQuote }) {
             )}
           </div>
 
-          <a href="#projects" className="py-1 hover:text-halcon-cyan transition-colors">
-            Executed Works
+          <a
+            href="#standards"
+            className={`py-1 flex flex-col items-center transition-colors ${
+              activeNav === 'standards' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+            }`}
+          >
+            <span>Standards</span>
+            <ActiveDot isActive={activeNav === 'standards'} />
           </a>
 
-          <a href="#standards" className="py-1 hover:text-halcon-cyan transition-colors">
-            Standards
+          <a
+            href="#projects"
+            className={`py-1 flex flex-col items-center transition-colors ${
+              activeNav === 'projects' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+            }`}
+          >
+            <span>Executed Works</span>
+            <ActiveDot isActive={activeNav === 'projects'} />
           </a>
 
-          <a href="#faq" className="py-1 hover:text-halcon-cyan transition-colors">
-            FAQ
+          <a
+            href="#faq"
+            className={`py-1 flex flex-col items-center transition-colors ${
+              activeNav === 'faq' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+            }`}
+          >
+            <span>FAQ</span>
+            <ActiveDot isActive={activeNav === 'faq'} />
           </a>
 
-          <a href="#contact" className="py-1 hover:text-halcon-cyan transition-colors">
-            Contact
+          <a
+            href="#contact"
+            className={`py-1 flex flex-col items-center transition-colors ${
+              activeNav === 'contact' ? 'text-halcon-cyan font-semibold' : 'hover:text-halcon-cyan'
+            }`}
+          >
+            <span>Contact</span>
+            <ActiveDot isActive={activeNav === 'contact'} />
           </a>
         </nav>
 
@@ -168,26 +260,38 @@ export default function Navbar({ onOpenQuote }) {
         </button>
       </div>
 
+      {/* Subtle Luminous Cyan Scroll-Progress Hairline */}
+      <div className="w-full h-[2px] bg-white/5 overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-halcon-blue via-halcon-cyan to-sky-300 transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-halcon-deep/98 backdrop-blur-xl border-b border-halcon-cyan/25 px-6 py-5 space-y-3 text-white shadow-2xl">
+        <div className="lg:hidden bg-halcon-deep/98 backdrop-blur-xl border-b border-halcon-cyan/25 px-6 py-5 space-y-2.5 text-white shadow-2xl">
           {[
-            { label: 'Home', href: '#home' },
-            { label: 'Vision & Mission', href: '#identity' },
-            { label: "Chairman's Message", href: '#our-story' },
-            { label: 'Disciplines & 17 Competences', href: '#disciplines' },
-            { label: 'Category D Standards', href: '#standards' },
-            { label: 'Executed Works Portfolio', href: '#projects' },
-            { label: 'FAQ', href: '#faq' },
-            { label: 'Contact', href: '#contact' },
+            { label: 'Home', href: '#home', nav: 'home' },
+            { label: 'About Us & Vision', href: '#identity', nav: 'about' },
+            { label: 'Disciplines & 17 Competences', href: '#disciplines', nav: 'services' },
+            { label: 'Category D Standards', href: '#standards', nav: 'standards' },
+            { label: 'Executed Works Portfolio', href: '#projects', nav: 'projects' },
+            { label: 'FAQ', href: '#faq', nav: 'faq' },
+            { label: 'Contact', href: '#contact', nav: 'contact' },
           ].map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2 text-sm font-medium border-b border-white/10 hover:text-halcon-cyan"
+              className={`flex items-center justify-between py-2 text-sm font-medium border-b border-white/10 transition-colors ${
+                activeNav === link.nav ? 'text-halcon-cyan font-bold' : 'hover:text-halcon-cyan'
+              }`}
             >
-              {link.label}
+              <span>{link.label}</span>
+              {activeNav === link.nav && (
+                <span className="h-2 w-2 rounded-full bg-halcon-cyan shadow-[0_0_8px_#38BDF8]" />
+              )}
             </a>
           ))}
           <button
