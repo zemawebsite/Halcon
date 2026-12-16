@@ -6,6 +6,7 @@ import IdentitySection from './components/IdentitySection'
 import ValueProposition from './components/ValueProposition'
 import StoryMetrics from './components/StoryMetrics'
 import ServicesShowcase from './components/ServicesShowcase'
+import StandardsSection from './components/StandardsSection'
 import PastProjectsSection from './components/PastProjectsSection'
 import ShowcaseBanner from './components/ShowcaseBanner'
 import FaqSection from './components/FaqSection'
@@ -26,7 +27,8 @@ export default function App() {
           <ValueProposition />
           <StoryMetrics />
           <ServicesShowcase />
-          <PastProjectsSection />
+          <StandardsSection onOpenQuote={() => setQuoteOpen(true)} />
+          <PastProjectsSection onOpenQuote={() => setQuoteOpen(true)} />
           <ShowcaseBanner onOpenQuote={() => setQuoteOpen(true)} />
           <FaqSection />
         </main>
