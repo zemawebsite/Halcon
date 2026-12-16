@@ -35,13 +35,13 @@ export default function Footer({ onOpenQuote }) {
       id="contact"
       className="relative bg-halcon-deep bg-blueprint-grid text-white pt-16 pb-8 overflow-hidden"
     >
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-halcon-blue via-steel-300 to-halcon-blue" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-halcon-blue via-halcon-cyan to-halcon-blue" />
 
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         {/* Newsletter Briefing Strip */}
-        <div className="mb-12 rounded-2xl bg-halcon-navy/90 border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mb-12 rounded-2xl bg-halcon-navy/85 border border-halcon-cyan/25 shadow-xl shadow-halcon-blue/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-steel-300">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-halcon-cyan">
               Engineering Dispatches
             </p>
             <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
@@ -70,7 +70,7 @@ export default function Footer({ onOpenQuote }) {
               <button
                 type="submit"
                 disabled={subStatus === 'loading'}
-                className="bg-halcon-blue hover:bg-halcon-light text-white font-semibold text-sm px-6 py-2.5 rounded-full shadow transition-colors shrink-0 disabled:opacity-60"
+                className="bg-gradient-to-r from-halcon-blue to-halcon-glow hover:opacity-95 text-white font-semibold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-halcon-blue/30 transition-all shrink-0 disabled:opacity-60"
               >
                 {subStatus === 'loading' ? 'Subscribing...' : 'Subscribe'}
               </button>

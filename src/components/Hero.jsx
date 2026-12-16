@@ -16,30 +16,31 @@ export default function Hero() {
           alt="HALCON Civil Engineering Bridge and Highway Infrastructure"
           className="w-full h-full object-cover object-center animate-hero-pan"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-halcon-deep/85 via-halcon-navy/55 to-halcon-deep/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-halcon-deep/80 via-transparent to-halcon-deep/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-halcon-deep/92 via-halcon-navy/65 to-halcon-deep/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-halcon-deep/85 via-transparent to-halcon-deep/50" />
+        <div className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-halcon-cyan/15 blur-3xl pointer-events-none" />
       </div>
 
       <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12 w-full pb-24 pt-20">
         <div className="max-w-3xl animate-fade-in-up">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-steel-300/30 text-steel-100 text-xs font-semibold tracking-[0.18em] uppercase mb-6">
-            <span className="h-2 w-2 rounded-full bg-steel-200" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-halcon-navy/65 backdrop-blur-md border border-halcon-cyan/40 text-sky-100 text-xs font-semibold tracking-[0.18em] uppercase mb-6 shadow-lg shadow-halcon-cyan/10">
+            <span className="h-2 w-2 rounded-full bg-halcon-cyan shadow-[0_0_8px_#38BDF8]" />
             <span>{hero.eyebrow}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight drop-shadow-sm">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight drop-shadow-sm">
             {hero.headline}{' '}
-            <span className="text-steel-200">{hero.headlineAccent}</span>
+            <span className="text-gradient-cyan">{hero.headlineAccent}</span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-steel-200/95 max-w-2xl leading-relaxed font-normal">
             {hero.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-steel-300 font-medium">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-sky-100/90 font-medium">
             {(hero.highlights || []).map((item) => (
               <span key={item} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-steel-300" />
+                <span className="w-1.5 h-1.5 rounded-full bg-halcon-cyan shadow-[0_0_6px_#38BDF8]" />
                 {item}
               </span>
             ))}

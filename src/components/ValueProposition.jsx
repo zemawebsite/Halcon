@@ -19,10 +19,10 @@ export default function ValueProposition() {
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="bg-white rounded-2xl shadow-lg border border-steel-100 px-6 sm:px-10 py-12">
           <div className="text-center mb-10">
-            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-[0.12em] text-halcon-blue">
+            <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-[0.14em] text-gradient-sapphire">
               Our Value Proposition
             </h2>
-            <div className="mx-auto mt-3 h-0.5 w-48 sm:w-60 bg-gradient-to-r from-steel-300 via-halcon-blue to-steel-300 rounded-full" />
+            <div className="mx-auto mt-3 h-1 w-48 sm:w-60 bg-gradient-to-r from-transparent via-halcon-cyan to-transparent rounded-full" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -33,7 +33,7 @@ export default function ValueProposition() {
                   key={item.id}
                   className="group bg-white rounded-2xl shadow-md border border-steel-100 p-5 flex items-center gap-4 hover:scale-105 hover:border-halcon-blue/40 hover:shadow-xl transition-all duration-300 cursor-default"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-steel-100 text-steel-700 group-hover:bg-halcon-blue group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+                  <div className="w-11 h-11 rounded-xl bg-sky-50 text-halcon-blue group-hover:bg-gradient-to-br group-hover:from-halcon-blue group-hover:to-halcon-glow group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm">
                     <IconComponent className="w-5 h-5" />
                   </div>
                   <span className="text-sm font-semibold text-steel-800 group-hover:text-halcon-blue transition-colors duration-300 leading-snug">

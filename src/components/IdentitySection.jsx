@@ -20,7 +20,7 @@ export default function IdentitySection({ onOpenQuote }) {
           <button
             type="button"
             onClick={onOpenQuote}
-            className="bg-halcon-blue text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-md hover:bg-halcon-navy hover:shadow-lg transition-all duration-300"
+            className="bg-gradient-to-r from-halcon-blue via-halcon-light to-halcon-glow text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-halcon-blue/30 hover:shadow-xl hover:shadow-halcon-glow/35 hover:scale-[1.02] transition-all duration-300"
           >
             Book Appointment &amp; Consultation
           </button>
@@ -39,9 +39,9 @@ export default function IdentitySection({ onOpenQuote }) {
             return (
               <div
                 key={card.id}
-                className="bg-white rounded-xl shadow-lg border border-steel-100 p-7 text-center hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+                className="bg-white rounded-2xl shadow-lg shadow-halcon-navy/5 border border-steel-200/80 border-t-4 border-t-halcon-blue p-7 text-center hover:-translate-y-1.5 hover:shadow-xl hover:shadow-halcon-blue/10 hover:border-t-halcon-cyan transition-all duration-300"
               >
-                <div className="mx-auto mb-5 w-12 h-12 rounded-full bg-halcon-blue text-white flex items-center justify-center shadow-md ring-4 ring-halcon-ice">
+                <div className="mx-auto mb-5 w-12 h-12 rounded-full bg-gradient-to-br from-halcon-blue to-halcon-glow text-white flex items-center justify-center shadow-md shadow-halcon-blue/30 ring-4 ring-sky-100">
                   <IconComponent className="w-5 h-5" />
                 </div>
 

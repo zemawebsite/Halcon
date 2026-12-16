@@ -2,17 +2,20 @@
 export default {
   content: [
     "./index.html",
+    "./admin/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
         halcon: {
-          blue: '#13489C',
-          navy: '#0B2A5E',
-          deep: '#071D42',
-          light: '#1E5CC0',
-          ice: '#EBF2FC',
+          blue: '#1D5FD6',
+          navy: '#071A3E',
+          deep: '#040E24',
+          light: '#2563EB',
+          cyan: '#38BDF8',
+          glow: '#0EA5E9',
+          ice: '#EFF6FF',
         },
         steel: {
           50: '#F8FAFC',

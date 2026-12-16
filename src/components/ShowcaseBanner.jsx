@@ -18,10 +18,10 @@ export default function ShowcaseBanner({ onOpenQuote }) {
           <div className="absolute inset-0 bg-gradient-to-r from-halcon-deep/90 via-halcon-navy/65 to-halcon-deep/30" />
 
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-2xl">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-steel-300/30 text-steel-100 text-xs font-semibold uppercase tracking-[0.16em] mb-4">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-halcon-navy/75 backdrop-blur-sm border border-halcon-cyan/45 text-halcon-cyan text-xs font-semibold uppercase tracking-[0.16em] mb-4">
               {banner.badge}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
               {banner?.heading || banner?.title}
             </h2>
             <p className="mt-4 text-sm sm:text-base text-steel-200 leading-relaxed">
