@@ -11,7 +11,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('push', (event) => {
   let payload = {
     title: 'HALCON Admin Notification',
-    body: 'A new engineering inquiry or update has arrived.',
+    body: 'A new consultation request or update has arrived.',
     url: '/Halcon/admin/',
   }
   try {
@@ -25,17 +25,25 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(payload.title, {
-      body: payload.body,
-      icon: '/Halcon/icons/admin-192.png',
-      badge: '/Halcon/icons/admin-192.png',
-      tag: 'halcon-admin-alert',
-      renotify: true,
-      silent: false,
-      requireInteraction: true,
-      vibrate: [220, 100, 220],
-      data: { url: payload.url || '/Halcon/admin/' },
-    }),
+    Promise.all([
+      self.registration.showNotification(payload.title, {
+        body: payload.body,
+        icon: '/Halcon/icons/admin-192.png',
+        badge: '/Halcon/icons/admin-192.png',
+        tag: 'halcon-admin-alert',
+        renotify: true,
+        silent: false,
+        requireInteraction: true,
+        vibrate: [220, 100, 220],
+        data: { url: payload.url || '/Halcon/admin/' },
+      }),
+      // Notify any open Admin Portal window so it plays the unique HALCON "ding" sound immediately
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+        for (const client of clients) {
+          client.postMessage({ type: 'HALCON_PUSH_RECEIVED', payload })
+        }
+      }),
+    ]),
   )
 })
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Landmark, Layers, Ruler, Anchor, ShieldCheck } from 'lucide-react'
-import { VALUE_PROPOSITIONS } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 const ICONS = {
   landmark: Landmark,
@@ -11,11 +11,13 @@ const ICONS = {
 }
 
 export default function ValueProposition() {
+  const { content } = useSiteContent()
+  const items = content.valuePropositions || []
+
   return (
     <section id="value-proposition" className="py-10 bg-white">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="bg-white rounded-2xl shadow-lg border border-steel-100 px-6 sm:px-10 py-12">
-          {/* Header with steel-to-cobalt underline rule */}
           <div className="text-center mb-10">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-[0.12em] text-halcon-blue">
               Our Value Proposition
@@ -23,10 +25,9 @@ export default function ValueProposition() {
             <div className="mx-auto mt-3 h-0.5 w-48 sm:w-60 bg-gradient-to-r from-steel-300 via-halcon-blue to-steel-300 rounded-full" />
           </div>
 
-          {/* 5-Card Horizontal Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {VALUE_PROPOSITIONS.map((item) => {
-              const IconComponent = ICONS[item.icon]
+            {items.map((item) => {
+              const IconComponent = ICONS[item.icon] || ShieldCheck
               return (
                 <div
                   key={item.id}

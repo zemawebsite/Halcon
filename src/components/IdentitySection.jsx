@@ -1,6 +1,6 @@
 import React from 'react'
 import { Eye, Compass, Award } from 'lucide-react'
-import { IDENTITY_CARDS } from '../data/halconData'
+import { useSiteContent } from '../context/SiteContentContext'
 
 const ICONS = {
   eye: Eye,
@@ -9,6 +9,9 @@ const ICONS = {
 }
 
 export default function IdentitySection({ onOpenQuote }) {
+  const { content } = useSiteContent()
+  const cards = content.identityCards || []
+
   return (
     <section id="identity" className="relative z-20 -mt-20 sm:-mt-24 lg:-mt-20 pb-16">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
@@ -19,20 +22,20 @@ export default function IdentitySection({ onOpenQuote }) {
             onClick={onOpenQuote}
             className="bg-halcon-blue text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-md hover:bg-halcon-navy hover:shadow-lg transition-all duration-300"
           >
-            Request a Proposal
+            Book Appointment &amp; Consultation
           </button>
           <a
             href="#competences"
             className="bg-white text-steel-900 border border-steel-800 font-semibold text-sm px-7 py-3.5 rounded-full shadow-sm hover:bg-steel-900 hover:text-white transition-all duration-300"
           >
-            Explore 17 Competences
+            Explore {content.competences?.length || 17} Competences
           </a>
         </div>
 
         {/* 3-Column Identity Cards: Vision, Mission, Core Values */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {IDENTITY_CARDS.map((card) => {
-            const IconComponent = ICONS[card.icon]
+          {cards.map((card) => {
+            const IconComponent = ICONS[card.icon] || Award
             return (
               <div
                 key={card.id}
@@ -50,8 +53,8 @@ export default function IdentitySection({ onOpenQuote }) {
 
                 {card.bullets && (
                   <ul className="space-y-2.5 text-sm text-steel-700 text-left max-w-xs mx-auto mt-2">
-                    {card.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5">
+                    {card.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
                         <span className="mt-1.5 h-2 w-2 rounded-full bg-halcon-blue shrink-0" />
                         <span>{bullet}</span>
                       </li>

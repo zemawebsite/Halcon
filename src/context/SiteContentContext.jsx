@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react'
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react'
 import { DEFAULT_SITE_CONTENT } from '../data/halconData'
 import { halconApi } from '../lib/api'
 
@@ -34,13 +34,13 @@ export function SiteContentProvider({ children }) {
     }
   })
   const [syncStatus, setSyncStatus] = useState('synced')
+  const saveTimerRef = useRef(null)
 
-  useEffect(() => {
-    let active = true
+  const refreshFromCloud = useCallback(() => {
     halconApi
       .getSiteContent()
       .then((res) => {
-        if (active && res?.content) {
+        if (res?.content) {
           const merged = mergeWithDefaults(res.content)
           setContent(merged)
           try {
@@ -53,10 +53,33 @@ export function SiteContentProvider({ children }) {
       .catch(() => {
         // graceful fallback
       })
-    return () => {
-      active = false
-    }
   }, [])
+
+  useEffect(() => {
+    refreshFromCloud()
+
+    // Instant cross-tab live sync (when editing in /admin/ and viewing public site side-by-side)
+    const onStorage = (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          setContent(mergeWithDefaults(JSON.parse(e.newValue)))
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    // Auto-refresh from cloud when tab regains focus
+    const onFocus = () => refreshFromCloud()
+
+    window.addEventListener('storage', onStorage)
+    window.addEventListener('focus', onFocus)
+    return () => {
+      window.removeEventListener('storage', onStorage)
+      window.removeEventListener('focus', onFocus)
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+    }
+  }, [refreshFromCloud])
 
   const updateContent = useCallback((updater) => {
     setContent((prev) => {
@@ -67,10 +90,13 @@ export function SiteContentProvider({ children }) {
         // ignore
       }
       setSyncStatus('saving')
-      halconApi
-        .saveSiteContent(next)
-        .then(() => setSyncStatus('synced'))
-        .catch(() => setSyncStatus('offline'))
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current)
+      saveTimerRef.current = setTimeout(() => {
+        halconApi
+          .saveSiteContent(next)
+          .then(() => setSyncStatus('synced'))
+          .catch(() => setSyncStatus('offline'))
+      }, 350)
       return next
     })
   }, [])

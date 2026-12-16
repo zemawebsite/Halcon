@@ -136,7 +136,7 @@ export default function Navbar({ onOpenQuote }) {
               onClick={onOpenQuote}
               className="bg-white text-halcon-navy font-semibold text-sm px-5 py-2.5 rounded shadow-md hover:bg-steel-100 hover:scale-[1.03] transition-all duration-300"
             >
-              Request a Quote
+              Book Consultation
             </button>
           </div>
 
@@ -205,7 +205,7 @@ export default function Navbar({ onOpenQuote }) {
             }}
             className="w-full mt-2 bg-white text-halcon-navy font-semibold text-sm px-5 py-3 rounded-lg shadow"
           >
-            Request a Quote
+            Book Consultation
           </button>
         </div>
       )}

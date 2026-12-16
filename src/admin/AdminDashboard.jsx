@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import {
   LayoutDashboard,
   Building2,
@@ -29,6 +29,7 @@ import {
 import { useSiteContent } from '../context/SiteContentContext'
 import { halconApi } from '../lib/api'
 import { processUploadedImage } from '../lib/imageUpload'
+import { playHalconDing, primeHalconAudio } from '../lib/notificationSound'
 import { buildNewsletterPreviewHtml, buildTemplatePreviewHtml } from './AdminEmailPreviews'
 
 const TABS = [
@@ -91,6 +92,21 @@ export default function AdminDashboard({
   const [pushStatus, setPushStatus] = useState(
     typeof Notification !== 'undefined' ? Notification.permission : 'default',
   )
+  const [isAppInstalled, setIsAppInstalled] = useState(() => {
+    try {
+      const standalone =
+        window.matchMedia?.('(display-mode: standalone)')?.matches ||
+        window.navigator?.standalone === true
+      return standalone || localStorage.getItem('halcon_pwa_installed') === '1'
+    } catch {
+      return false
+    }
+  })
+
+  // Track seen IDs so live polling triggers the unique HALCON "ding" only for truly new arrivals
+  const initializedRef = useRef(false)
+  const seenInquiryIdsRef = useRef(new Set())
+  const seenSubIdsRef = useRef(new Set())
 
   // Local form states
   const [newCompTitle, setNewCompTitle] = useState('')
@@ -145,7 +161,7 @@ export default function AdminDashboard({
     setTimeout(() => setToast(''), 3400)
   }, [])
 
-  const loadBackendData = useCallback(async () => {
+  const loadBackendData = useCallback(async (isPoll = false) => {
     try {
       const [health, inq, subs, adm, logs] = await Promise.all([
         halconApi.getHealth().catch(() => ({})),
@@ -155,32 +171,100 @@ export default function AdminDashboard({
         halconApi.getEmailLogs().catch(() => ({ logs: [] })),
       ])
       if (health?.vapidPublicKey) setVapidPublicKey(health.vapidPublicKey)
-      setInquiries(inq.inquiries || [])
-      setSubscribers(subs.subscribers || [])
+      const nextInquiries = inq.inquiries || []
+      const nextSubs = subs.subscribers || []
+
+      if (initializedRef.current && isPoll) {
+        const freshInquiries = nextInquiries.filter((x) => !seenInquiryIdsRef.current.has(x.id))
+        const freshSubs = nextSubs.filter((x) => !seenSubIdsRef.current.has(x.id))
+        if (freshInquiries.length > 0) {
+          playHalconDing()
+          const latest = freshInquiries[0]
+          showToast(`New Request: ${latest.client_name} (${latest.discipline})`)
+        } else if (freshSubs.length > 0) {
+          playHalconDing()
+          const latestSub = freshSubs[0]
+          showToast(`New Newsletter Subscriber: ${latestSub.email}`)
+        }
+      }
+
+      nextInquiries.forEach((x) => seenInquiryIdsRef.current.add(x.id))
+      nextSubs.forEach((x) => seenSubIdsRef.current.add(x.id))
+      initializedRef.current = true
+
+      setInquiries(nextInquiries)
+      setSubscribers(nextSubs)
       setAdmins(adm.admins || [])
       setEmailLogs(logs.logs || [])
     } catch {
       // graceful offline tolerance
     }
-  }, [])
+  }, [showToast])
 
   useEffect(() => {
-    loadBackendData()
-  }, [loadBackendData])
+    loadBackendData(false)
+
+    // Poll every 15s for real-time incoming consultations & newsletter signups
+    const pollInterval = setInterval(() => loadBackendData(true), 15000)
+
+    // Listen for PWA installation event to auto-hide setup banner
+    const onAppInstalled = () => {
+      setIsAppInstalled(true)
+      try {
+        localStorage.setItem('halcon_pwa_installed', '1')
+      } catch {}
+    }
+    window.addEventListener('appinstalled', onAppInstalled)
+
+    // Prime Web Audio on first click so the HALCON "ding" plays reliably
+    const onFirstPointer = () => primeHalconAudio()
+    window.addEventListener('pointerdown', onFirstPointer, { once: true })
+
+    // Listen for push messages forwarded by Service Worker to play unique HALCON "ding"
+    const onSwMessage = (event) => {
+      if (event.data?.type === 'HALCON_PUSH_RECEIVED') {
+        playHalconDing()
+        showToast(event.data.payload?.body || 'New HALCON notification received.')
+        loadBackendData(false)
+      }
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onSwMessage)
+    }
+
+    return () => {
+      clearInterval(pollInterval)
+      window.removeEventListener('appinstalled', onAppInstalled)
+      window.removeEventListener('pointerdown', onFirstPointer)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onSwMessage)
+      }
+    }
+  }, [loadBackendData, showToast])
 
   // PWA Install
   const handleInstallApp = async () => {
+    primeHalconAudio()
     if (!deferredPrompt) {
+      // If user already installed or browser uses manual menu, mark after confirmation
       showToast('Use your browser menu → "Add to Home Screen" or "Install App".')
       return
     }
     deferredPrompt.prompt()
-    await deferredPrompt.userChoice
+    const choice = await deferredPrompt.userChoice
+    if (choice?.outcome === 'accepted') {
+      setIsAppInstalled(true)
+      try {
+        localStorage.setItem('halcon_pwa_installed', '1')
+      } catch {}
+      showToast('HALCON Admin App installed!')
+    }
     onClearInstallPrompt()
   }
 
   // Enable Push Notifications
   const handleEnablePush = async () => {
+    primeHalconAudio()
     if (!('Notification' in window) || !('serviceWorker' in navigator)) {
       showToast('Push notifications are not supported on this browser.')
       return
@@ -200,22 +284,10 @@ export default function AdminDashboard({
         })
         await halconApi.subscribePush(sub.toJSON())
       }
-      showToast('Background admin alerts enabled on this device.')
+      playHalconDing()
+      showToast('Background alerts & HALCON ding sound enabled on this device.')
     } catch (err) {
       showToast(err.message || 'Could not enable background alerts.')
-    }
-  }
-
-  const handleTestPush = async () => {
-    try {
-      const res = await halconApi.sendTestPush()
-      showToast(
-        res.sent > 0
-          ? `Test notification sent to ${res.sent} subscribed device(s).`
-          : 'Enable alerts on this device first to receive background push notifications.',
-      )
-    } catch (err) {
-      showToast(err.message || 'Could not send test notification.')
     }
   }
 
@@ -511,48 +583,53 @@ export default function AdminDashboard({
         {/* TAB 1: OVERVIEW */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
-            {/* Install Admin App & Background Alerts Card */}
-            <div className="neo-card p-5 sm:p-6 bg-halcon-ice/60">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="inline-block px-3 py-0.5 rounded-full bg-halcon-navy text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
-                    Mobile &amp; Desktop App
-                  </span>
-                  <h2 className="text-lg font-extrabold text-halcon-navy">
-                    Install HALCON Admin App &amp; Background Alerts
-                  </h2>
-                  <p className="text-xs text-steel-600 mt-1 max-w-xl">
-                    Install this portal on your phone or computer to receive instant OS notifications
-                    with sound whenever a new client submits a project brief or subscribes.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleInstallApp}
-                    className="neo-btn bg-halcon-navy text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Install Admin App</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleEnablePush}
-                    className="neo-btn bg-halcon-blue text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2"
-                  >
-                    <Bell className="w-4 h-4" />
-                    <span>{pushStatus === 'granted' ? 'Alerts Enabled' : 'Enable Alerts'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleTestPush}
-                    className="neo-btn bg-white text-halcon-navy text-xs font-bold px-4 py-2.5 rounded-xl"
-                  >
-                    Test Notification
-                  </button>
+            {/* Smart Auto-Hide Install Admin App & Background Alerts Card */}
+            {!(isAppInstalled && pushStatus === 'granted') && (
+              <div className="neo-card p-5 sm:p-6 bg-halcon-ice/60">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div>
+                    <span className="inline-block px-3 py-0.5 rounded-full bg-halcon-navy text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                      Mobile &amp; Desktop App
+                    </span>
+                    <h2 className="text-lg font-extrabold text-halcon-navy">
+                      Install HALCON Admin App &amp; Background Alerts
+                    </h2>
+                    <p className="text-xs text-steel-600 mt-1 max-w-xl">
+                      Install this portal on your device and enable alerts to receive instant
+                      notifications with the HALCON bell ding whenever a client books a
+                      consultation or subscribes. This box hides automatically once both are active.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5">
+                    {!isAppInstalled && (
+                      <button
+                        type="button"
+                        onClick={handleInstallApp}
+                        className="neo-btn bg-halcon-navy text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Install Admin App</span>
+                      </button>
+                    )}
+                    {pushStatus !== 'granted' ? (
+                      <button
+                        type="button"
+                        onClick={handleEnablePush}
+                        className="neo-btn bg-halcon-blue text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2"
+                      >
+                        <Bell className="w-4 h-4" />
+                        <span>Enable Alerts</span>
+                      </button>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-xs font-bold">
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Alerts Enabled</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* 4 KPI Stat Tiles (2x2 Grid on Mobile) */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -751,6 +828,93 @@ export default function AdminDashboard({
                 </div>
               </div>
             </div>
+
+            {/* Live Vision, Mission & Core Values Editor */}
+            <div className="neo-card p-5 sm:p-6 space-y-4">
+              <h2 className="text-base font-extrabold text-halcon-navy">
+                Vision, Mission &amp; Core Values (Live Front-End Write-Ups)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {(content.identityCards || []).map((card) => (
+                  <div key={card.id} className="p-4 rounded-xl bg-steel-50 border border-steel-200 space-y-2.5">
+                    <input
+                      type="text"
+                      value={card.title}
+                      onChange={(e) =>
+                        updateContent((p) => ({
+                          ...p,
+                          identityCards: p.identityCards.map((c) =>
+                            c.id === card.id ? { ...c, title: e.target.value } : c,
+                          ),
+                        }))
+                      }
+                      className="neo-input w-full px-3 py-1.5 text-xs font-bold"
+                    />
+                    {card.description !== undefined && (
+                      <textarea
+                        rows={4}
+                        value={card.description}
+                        onChange={(e) =>
+                          updateContent((p) => ({
+                            ...p,
+                            identityCards: p.identityCards.map((c) =>
+                              c.id === card.id ? { ...c, description: e.target.value } : c,
+                            ),
+                          }))
+                        }
+                        className="neo-input w-full px-3 py-2 text-xs"
+                      />
+                    )}
+                    {card.bullets && (
+                      <textarea
+                        rows={4}
+                        value={card.bullets.join('\n')}
+                        onChange={(e) =>
+                          updateContent((p) => ({
+                            ...p,
+                            identityCards: p.identityCards.map((c) =>
+                              c.id === card.id
+                                ? {
+                                    ...c,
+                                    bullets: e.target.value.split('\n').filter((b) => b.trim().length > 0),
+                                  }
+                                : c,
+                            ),
+                          }))
+                        }
+                        placeholder="One value per line"
+                        className="neo-input w-full px-3 py-2 text-xs"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Live Value Proposition Strip Editor */}
+            <div className="neo-card p-5 sm:p-6 space-y-3">
+              <h2 className="text-base font-extrabold text-halcon-navy">
+                Value Proposition Strip (5 Highlights)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {(content.valuePropositions || []).map((vp) => (
+                  <input
+                    key={vp.id}
+                    type="text"
+                    value={vp.label}
+                    onChange={(e) =>
+                      updateContent((p) => ({
+                        ...p,
+                        valuePropositions: p.valuePropositions.map((item) =>
+                          item.id === vp.id ? { ...item, label: e.target.value } : item,
+                        ),
+                      }))
+                    }
+                    className="neo-input px-3 py-2 text-xs font-semibold"
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         )}
 
@@ -841,6 +1005,62 @@ export default function AdminDashboard({
                   }))
                 }
                 className="neo-input w-full px-3.5 py-2.5 text-sm"
+              />
+            </div>
+
+            <div className="neo-card p-5 space-y-3">
+              <h2 className="text-base font-extrabold text-halcon-navy">
+                EPC Showcase Banner Write-Up
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  value={content.showcaseBanner?.badge || ''}
+                  onChange={(e) =>
+                    updateContent((p) => ({
+                      ...p,
+                      showcaseBanner: { ...p.showcaseBanner, badge: e.target.value },
+                    }))
+                  }
+                  placeholder="Top Badge"
+                  className="neo-input px-3.5 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  value={content.showcaseBanner?.ctaLabel || ''}
+                  onChange={(e) =>
+                    updateContent((p) => ({
+                      ...p,
+                      showcaseBanner: { ...p.showcaseBanner, ctaLabel: e.target.value },
+                    }))
+                  }
+                  placeholder="Button Label"
+                  className="neo-input px-3.5 py-2 text-sm"
+                />
+              </div>
+              <input
+                type="text"
+                value={content.showcaseBanner?.heading || ''}
+                onChange={(e) =>
+                  updateContent((p) => ({
+                    ...p,
+                    showcaseBanner: { ...p.showcaseBanner, heading: e.target.value },
+                  }))
+                }
+                placeholder="Banner Headline"
+                className="neo-input w-full px-3.5 py-2 text-sm"
+              />
+              <textarea
+                rows={2}
+                value={content.showcaseBanner?.subtitle || ''}
+                onChange={(e) =>
+                  updateContent((p) => ({
+                    ...p,
+                    showcaseBanner: { ...p.showcaseBanner, subtitle: e.target.value },
+                  }))
+                }
+                placeholder="Banner Description"
+                className="neo-input w-full px-3.5 py-2 text-sm"
               />
             </div>
 
@@ -1235,6 +1455,64 @@ export default function AdminDashboard({
                     className="neo-input w-full px-3.5 py-2.5 text-sm"
                   />
                 </div>
+              </div>
+            </div>
+
+            {/* Live Chairman's Message & Heritage Story Editor */}
+            <div className="neo-card p-5 sm:p-6 space-y-4">
+              <h2 className="text-base font-extrabold text-halcon-navy">
+                Chairman’s Message &amp; Company Story (Live Front-End Write-Up)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  value={content.story?.eyebrow || ''}
+                  onChange={(e) =>
+                    updateContent((p) => ({
+                      ...p,
+                      story: { ...p.story, eyebrow: e.target.value },
+                    }))
+                  }
+                  placeholder="Section Eyebrow"
+                  className="neo-input px-3.5 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  value={content.story?.heading || ''}
+                  onChange={(e) =>
+                    updateContent((p) => ({
+                      ...p,
+                      story: { ...p.story, heading: e.target.value },
+                    }))
+                  }
+                  placeholder="Story Headline"
+                  className="neo-input px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div className="space-y-3">
+                {(content.story?.paragraphs || []).map((para, idx) => (
+                  <div key={idx}>
+                    <label className="block text-[11px] font-bold text-steel-500 mb-1">
+                      Paragraph {idx + 1}
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={para}
+                      onChange={(e) =>
+                        updateContent((p) => ({
+                          ...p,
+                          story: {
+                            ...p.story,
+                            paragraphs: p.story.paragraphs.map((item, i) =>
+                              i === idx ? e.target.value : item,
+                            ),
+                          },
+                        }))
+                      }
+                      className="neo-input w-full px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 
