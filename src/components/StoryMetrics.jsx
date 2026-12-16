@@ -22,16 +22,20 @@ export default function StoryMetrics() {
     >
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Tall Portrait Architectural Photo + Executive Leadership Overlay */}
-          <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[3/4] max-h-[660px] w-full">
+          {/* Left Column: Actual HALCON Head Office & Equipment Yard + Executive Leadership */}
+          <div className="space-y-4">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-halcon-deep">
               <img
-                src="./images/story-engineer.jpg"
-                alt="Halcon Civil Engineer overseeing modern high-rise construction"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                src="./images/real/halcon-hq.jpg"
+                alt="HALCON Engineering Associates Limited Head Office & Equipment Yard, Enugu"
+                className="w-full h-auto object-cover hover:scale-[1.03] transition-transform duration-700"
               />
+              <div className="px-5 py-3 bg-halcon-deep/95 border-t border-white/10 flex items-center justify-between text-xs text-steel-300">
+                <span className="font-semibold text-white">HALCON Head Office &amp; Equipment Yard</span>
+                <span>Km 8, Enugu-Abakaliki Expressway</span>
+              </div>
             </div>
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-halcon-deep/92 backdrop-blur-md border border-steel-300/25 rounded-xl px-5 py-4 space-y-3">
+            <div className="bg-halcon-deep/90 backdrop-blur-md border border-steel-300/25 rounded-xl px-5 py-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-white/15">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.16em] text-steel-300 font-semibold">

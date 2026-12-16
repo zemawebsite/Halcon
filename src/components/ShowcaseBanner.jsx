@@ -11,8 +11,8 @@ export default function ShowcaseBanner({ onOpenQuote }) {
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="relative rounded-2xl overflow-hidden shadow-xl min-h-[360px] sm:min-h-[420px] flex items-end bg-halcon-deep">
           <img
-            src="./images/showcase-epc.jpg"
-            alt="HALCON Industrial and EPC Engineering Facility"
+            src="./images/real/halcon-hq-3.jpg"
+            alt="HALCON Engineering Associates Equipment Yard and Facility"
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-halcon-deep/90 via-halcon-navy/65 to-halcon-deep/30" />
