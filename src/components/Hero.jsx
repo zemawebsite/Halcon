@@ -58,7 +58,7 @@ export default function Hero() {
         >
           <path
             d="M0,42 C320,132 720,12 1080,68 C1260,96 1380,92 1440,78 L1440,130 L0,130 Z"
-            fill="#FFFFFF"
+            fill="#EFF6FF"
           />
         </svg>
       </div>

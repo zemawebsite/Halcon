@@ -63,8 +63,42 @@
   }
 }
 
+@keyframes topoDriftSlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.8%, 1.4%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes topoDriftReverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(1.6%, -1.4%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+}
+
 .animate-hero-pan {
   animation: heroPan 22s ease-in-out infinite;
+}
+
+.animate-topo-drift-slow {
+  animation: topoDriftSlow 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-topo-drift-reverse {
+  animation: topoDriftReverse 22s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-fade-in-up {

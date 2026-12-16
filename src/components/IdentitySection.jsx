@@ -1,6 +1,7 @@
 import React from 'react'
 import { Eye, Compass, Award } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
+import TopoContourBackground from './TopoContourBackground'
 
 const ICONS = {
   eye: Eye,
@@ -13,8 +14,11 @@ export default function IdentitySection({ onOpenQuote }) {
   const cards = content.identityCards || []
 
   return (
-    <section id="identity" className="relative z-20 -mt-20 sm:-mt-24 lg:-mt-20 pb-16">
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+    <section id="identity" className="relative z-20 -mt-20 sm:-mt-24 lg:-mt-20 pb-16 overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-20 sm:top-24 lg:top-20">
+        <TopoContourBackground />
+      </div>
+      <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12">
         {/* Overlapping Action Pill Buttons */}
         <div className="flex flex-wrap items-center gap-4 mb-12">
           <button
@@ -39,7 +43,7 @@ export default function IdentitySection({ onOpenQuote }) {
             return (
               <div
                 key={card.id}
-                className="bg-white rounded-2xl shadow-lg shadow-halcon-navy/5 border border-steel-200/80 border-t-4 border-t-halcon-blue p-7 text-center hover:-translate-y-1.5 hover:shadow-xl hover:shadow-halcon-blue/10 hover:border-t-halcon-cyan transition-all duration-300"
+                className="bg-white/90 backdrop-blur-md rounded-2xl shadow-lg shadow-halcon-navy/10 border border-white border-t-4 border-t-halcon-blue p-7 text-center hover:-translate-y-1.5 hover:shadow-xl hover:shadow-halcon-blue/15 hover:border-t-halcon-cyan transition-all duration-300"
               >
                 <div className="mx-auto mb-5 w-12 h-12 rounded-full bg-gradient-to-br from-halcon-blue to-halcon-glow text-white flex items-center justify-center shadow-md shadow-halcon-blue/30 ring-4 ring-sky-100">
                   <IconComponent className="w-5 h-5" />

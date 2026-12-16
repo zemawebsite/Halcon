@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
+import TopoContourBackground from './TopoContourBackground'
 
 const FILTERS = [
   { key: 'all', label: 'All Competences' },
@@ -28,8 +29,9 @@ export default function ServicesShowcase() {
   }
 
   return (
-    <section id="disciplines" className="bg-white py-20">
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+    <section id="disciplines" className="relative py-20 overflow-hidden">
+      <TopoContourBackground variant="subtle" />
+      <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-halcon-blue">
             {showcase.eyebrow || 'Our Core Disciplines'}
