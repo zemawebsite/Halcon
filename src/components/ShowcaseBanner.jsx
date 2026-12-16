@@ -7,7 +7,7 @@ export default function ShowcaseBanner({ onOpenQuote }) {
   const banner = content.showcaseBanner
 
   return (
-    <section className="bg-white pb-20 pt-14">
+    <section className="relative py-8">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         <div className="relative rounded-2xl overflow-hidden shadow-xl min-h-[360px] sm:min-h-[420px] flex items-end bg-halcon-deep">
           <img

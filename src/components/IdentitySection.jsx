@@ -1,7 +1,6 @@
 import React from 'react'
 import { Eye, Compass, Award } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
-import TopoContourBackground from './TopoContourBackground'
 
 const ICONS = {
   eye: Eye,
@@ -14,13 +13,10 @@ export default function IdentitySection({ onOpenQuote }) {
   const cards = content.identityCards || []
 
   return (
-    <section id="identity" className="relative z-20 -mt-20 sm:-mt-24 lg:-mt-20 pb-16 overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-20 sm:top-24 lg:top-20">
-        <TopoContourBackground />
-      </div>
-      <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12">
+    <section id="identity" className="relative z-20 -mt-20 sm:-mt-24 lg:-mt-20 pb-8">
+      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         {/* Overlapping Action Pill Buttons */}
-        <div className="flex flex-wrap items-center gap-4 mb-12">
+        <div className="flex flex-wrap items-center gap-4 mb-8">
           <button
             type="button"
             onClick={onOpenQuote}

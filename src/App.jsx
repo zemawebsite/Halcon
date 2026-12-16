@@ -13,15 +13,17 @@ import FaqSection from './components/FaqSection'
 import Footer from './components/Footer'
 import QuoteModal from './components/QuoteModal'
 import FloatingActions from './components/FloatingActions'
+import TopoContourBackground from './components/TopoContourBackground'
 
 export default function App() {
   const [quoteOpen, setQuoteOpen] = useState(false)
 
   return (
     <SiteContentProvider>
-      <div className="min-h-screen bg-white text-steel-900 flex flex-col">
+      <div className="relative min-h-screen text-steel-900 flex flex-col">
+        <TopoContourBackground fixed />
         <Navbar onOpenQuote={() => setQuoteOpen(true)} />
-        <main className="flex-1">
+        <main className="relative z-10 flex-1">
           <Hero />
           <IdentitySection onOpenQuote={() => setQuoteOpen(true)} />
           <ValueProposition />
@@ -32,7 +34,9 @@ export default function App() {
           <ShowcaseBanner onOpenQuote={() => setQuoteOpen(true)} />
           <FaqSection />
         </main>
-        <Footer onOpenQuote={() => setQuoteOpen(true)} />
+        <div className="relative z-10">
+          <Footer onOpenQuote={() => setQuoteOpen(true)} />
+        </div>
         <FloatingActions onOpenQuote={() => setQuoteOpen(true)} />
         <QuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
       </div>

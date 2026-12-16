@@ -16,9 +16,9 @@ export default function FaqSection() {
   }
 
   return (
-    <section id="faq" className="bg-steel-50 py-16 border-t border-steel-200/70">
+    <section id="faq" className="relative py-12">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <h2 className="font-script text-3xl sm:text-4xl font-bold text-halcon-blue tracking-wide">
             FREQUENTLY ASKED QUESTIONS
           </h2>

@@ -90,7 +90,7 @@ export default function Navbar({ onOpenQuote }) {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-halcon-deep/92 backdrop-blur-xl border-b border-halcon-cyan/20 shadow-lg shadow-halcon-deep/40'
+          ? 'bg-halcon-deep/95 backdrop-blur-xl border-b border-halcon-cyan/25 shadow-lg'
           : 'bg-gradient-to-b from-halcon-deep/90 via-halcon-deep/50 to-transparent'
       }`}
     >
@@ -270,7 +270,7 @@ export default function Navbar({ onOpenQuote }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-halcon-deep/98 backdrop-blur-xl border-b border-halcon-cyan/25 px-6 py-5 space-y-2.5 text-white shadow-2xl">
+        <div className="lg:hidden bg-halcon-deep border-b border-halcon-cyan/25 px-6 py-5 space-y-2.5 text-white shadow-2xl">
           {[
             { label: 'Home', href: '#home', nav: 'home' },
             { label: 'About Us & Vision', href: '#identity', nav: 'about' },

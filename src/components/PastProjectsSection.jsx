@@ -40,9 +40,9 @@ export default function PastProjectsSection({ onOpenQuote }) {
   const activeProject = lightboxIdx !== null ? filtered[lightboxIdx] : null
 
   return (
-    <section id="projects" className="bg-white py-20 border-t border-steel-100">
+    <section id="projects" className="relative py-12">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-halcon-blue">
               Project Archive

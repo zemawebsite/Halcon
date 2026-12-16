@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
-import TopoContourBackground from './TopoContourBackground'
 
 const FILTERS = [
   { key: 'all', label: 'All Competences' },
@@ -29,10 +28,9 @@ export default function ServicesShowcase() {
   }
 
   return (
-    <section id="disciplines" className="relative py-20 overflow-hidden">
-      <TopoContourBackground variant="subtle" />
-      <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+    <section id="disciplines" className="relative py-12">
+      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div className="text-center max-w-2xl mx-auto mb-9">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-halcon-blue">
             {showcase.eyebrow || 'Our Core Disciplines'}
           </p>
@@ -42,7 +40,7 @@ export default function ServicesShowcase() {
           <p className="mt-3 text-sm text-steel-500">{showcase.subtitle || ''}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {(featuredCategories || []).map((category) => (
             <button
               key={category.id}

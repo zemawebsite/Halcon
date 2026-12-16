@@ -1,7 +1,6 @@
 import React from 'react'
 import { Landmark, Layers, Ruler, Anchor, ShieldCheck } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
-import TopoContourBackground from './TopoContourBackground'
 
 const ICONS = {
   landmark: Landmark,
@@ -16,11 +15,10 @@ export default function ValueProposition() {
   const items = content.valuePropositions || []
 
   return (
-    <section id="value-proposition" className="relative py-12 overflow-hidden">
-      <TopoContourBackground variant="subtle" />
-      <div className="relative z-10 max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl shadow-halcon-navy/10 border border-white px-6 sm:px-10 py-12">
-          <div className="text-center mb-10">
+    <section id="value-proposition" className="relative py-6 pb-12">
+      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl shadow-halcon-navy/10 border border-white px-6 sm:px-8 py-8">
+          <div className="text-center mb-7">
             <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-[0.14em] text-gradient-sapphire">
               Our Value Proposition
             </h2>

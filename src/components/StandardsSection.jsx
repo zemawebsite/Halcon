@@ -57,9 +57,9 @@ const DELIVERY_STEPS = [
 
 export default function StandardsSection({ onOpenQuote }) {
   return (
-    <section id="standards" className="relative bg-steel-50 py-20 border-t border-steel-200/80">
+    <section id="standards" className="relative py-12">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-halcon-blue">
               Engineering Standards &amp; Capacity
@@ -83,7 +83,7 @@ export default function StandardsSection({ onOpenQuote }) {
         </div>
 
         {/* 4 Execution Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon
             return (
