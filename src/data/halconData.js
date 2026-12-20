@@ -105,7 +105,7 @@ export const FEATURED_CATEGORIES = [
     location: 'Enugu HQ • Onshore & Offshore',
     frameColor: '#334155',
     subtitle: 'Full heavy civil plant fleet, piling, shoreline protection, structural steel & EPC delivery.',
-    image: './images/real/halcon-hq-2.jpg',
+    image: './images/real/halcon-hq.jpg',
     filterKey: 'marine',
   },
 ]
@@ -207,7 +207,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'HALCON Head Office & Heavy Equipment Yard',
     category: 'Plant & Equipment',
     location: 'Km 8, Enugu-Abakaliki Expressway',
-    image: './images/real/halcon-hq-2.jpg',
+    image: './images/real/halcon-hq.jpg',
     description:
       'HALCON’s Enugu headquarters, maintenance workshops, and heavy earthmoving & civil engineering plant fleet ready for nationwide mobilization.',
   },

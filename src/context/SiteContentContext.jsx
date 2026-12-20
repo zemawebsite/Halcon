@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { DEFAULT_SITE_CONTENT } from '../data/halconData'
 import { halconApi } from '../lib/api'
 
-const STORAGE_KEY = 'halcon_site_content_v4'
+const STORAGE_KEY = 'halcon_site_content_v5'
 const SiteContentContext = createContext(null)
 
 function mergeWithDefaults(incoming) {
