@@ -84,7 +84,8 @@ export const FEATURED_CATEGORIES = [
     location: 'UNN, ESUT & Fed. Poly Oko',
     frameColor: '#13489C',
     subtitle: 'General studies complexes, pharmaceutical faculties, lecture halls, and institutional buildings.',
-    image: './images/real/unn-general-studies.jpg',
+    image: './images/real/unn-admin-remodelled.jpg',
+    zoomIn: true,
     filterKey: 'epc',
   },
   {
