@@ -15,7 +15,7 @@ const SECTION_TO_NAV = [
   { id: 'contact', nav: 'contact' },
 ]
 
-export default function Navbar({ onOpenQuote }) {
+export default function Navbar({ onOpenQuote, onOpenGallery }) {
   const { content } = useSiteContent()
   const company = content.company
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -210,6 +210,15 @@ export default function Navbar({ onOpenQuote }) {
             <ActiveDot isActive={activeNav === 'projects'} />
           </a>
 
+          <button
+            type="button"
+            onClick={onOpenGallery}
+            className="py-1 flex flex-col items-center hover:text-halcon-cyan transition-colors"
+          >
+            <span>Gallery</span>
+            <ActiveDot isActive={false} />
+          </button>
+
           <a
             href="#faq"
             className={`py-1 flex flex-col items-center transition-colors ${
@@ -294,6 +303,16 @@ export default function Navbar({ onOpenQuote }) {
               )}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false)
+              onOpenGallery()
+            }}
+            className="w-full text-left flex items-center justify-between py-2 text-sm font-medium border-b border-white/10 hover:text-halcon-cyan"
+          >
+            <span>Gallery (Past Projects)</span>
+          </button>
           <button
             type="button"
             onClick={() => {
