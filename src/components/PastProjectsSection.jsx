@@ -82,7 +82,7 @@ export default function PastProjectsSection({ onOpenQuote }) {
                 }}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-gradient-to-r from-halcon-blue to-halcon-glow text-white shadow-md shadow-halcon-blue/25'
+                    ? 'bg-halcon-blue text-white shadow-sm'
                     : 'bg-steel-100 text-steel-700 hover:bg-halcon-ice hover:text-halcon-blue'
                 }`}
               >
@@ -98,7 +98,7 @@ export default function PastProjectsSection({ onOpenQuote }) {
             <article
               key={proj.id}
               onClick={() => setLightboxIdx(idx)}
-              className="group cursor-pointer bg-white rounded-2xl border border-steel-200/80 shadow-sm hover:shadow-xl hover:border-halcon-cyan/60 overflow-hidden flex flex-col transition-all duration-300"
+              className="group cursor-pointer bg-white rounded-2xl border border-steel-200 shadow-sm hover:border-halcon-blue overflow-hidden flex flex-col transition-colors duration-200"
             >
               <div className="relative h-52 overflow-hidden bg-halcon-deep">
                 <img

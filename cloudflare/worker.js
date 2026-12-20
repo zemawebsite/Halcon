@@ -323,7 +323,15 @@ export default {
               })
               await sendEmail(env, { to: clientEmail, template: 'quote_client', ...clientTpl })
             }
-            const teamEmail = env.NOTIFY_EMAIL || env.PRIMARY_ADMIN_EMAIL || PRIMARY_DEFAULT_EMAIL
+            const adminRows = await env.DB.prepare('SELECT email FROM admin_users').all()
+            const adminRecipients = Array.from(
+              new Set(
+                [
+                  ...(adminRows.results || []).map((r) => String(r.email || '').trim().toLowerCase()),
+                  ...(env.NOTIFY_EMAIL ? [String(env.NOTIFY_EMAIL).trim().toLowerCase()] : []),
+                ].filter((e) => e && e.includes('@')),
+              ),
+            )
             const teamTpl = buildQuoteTeamAlertEmail({
               clientName,
               organization,
@@ -333,7 +341,9 @@ export default {
               preferredHub,
               notes,
             })
-            await sendEmail(env, { to: teamEmail, template: 'quote_team', ...teamTpl })
+            for (const adminEmail of adminRecipients) {
+              await sendEmail(env, { to: adminEmail, template: 'quote_team', ...teamTpl })
+            }
 
             await broadcastPushToAdmins(env, {
               title: 'New HALCON Project Brief',

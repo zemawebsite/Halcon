@@ -75,7 +75,7 @@ export default function StandardsSection({ onOpenQuote }) {
           <button
             type="button"
             onClick={onOpenQuote}
-            className="self-start lg:self-auto inline-flex items-center gap-2 bg-gradient-to-r from-halcon-blue to-halcon-glow text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md shadow-halcon-blue/25 hover:shadow-lg transition-all"
+            className="self-start lg:self-auto inline-flex items-center gap-2 bg-halcon-blue hover:bg-halcon-navy text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-sm transition-colors"
           >
             <span>Discuss a Tender or Project</span>
             <ArrowRight className="w-4 h-4" />
@@ -89,9 +89,9 @@ export default function StandardsSection({ onOpenQuote }) {
             return (
               <div
                 key={pillar.title}
-                className="bg-white rounded-2xl border border-steel-200/90 p-6 shadow-sm hover:shadow-xl hover:border-halcon-cyan/60 hover:-translate-y-1 transition-all duration-300"
+                className="bg-white rounded-2xl border border-steel-200 p-6 shadow-sm"
               >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-halcon-blue to-halcon-glow text-white flex items-center justify-center shadow-md shadow-halcon-blue/25 mb-4">
+                <div className="w-11 h-11 rounded-xl bg-halcon-blue text-white flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-halcon-blue">

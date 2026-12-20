@@ -39,7 +39,7 @@ export default function Footer({ onOpenQuote }) {
 
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
         {/* Newsletter Briefing Strip */}
-        <div className="mb-12 rounded-2xl bg-halcon-navy/85 border border-halcon-cyan/25 shadow-xl shadow-halcon-blue/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mb-10 rounded-2xl bg-halcon-navy border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-halcon-cyan">
               Engineering Dispatches
@@ -70,7 +70,7 @@ export default function Footer({ onOpenQuote }) {
               <button
                 type="submit"
                 disabled={subStatus === 'loading'}
-                className="bg-gradient-to-r from-halcon-blue to-halcon-glow hover:opacity-95 text-white font-semibold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-halcon-blue/30 transition-all shrink-0 disabled:opacity-60"
+                className="bg-halcon-blue hover:bg-halcon-light text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-colors shrink-0 disabled:opacity-60"
               >
                 {subStatus === 'loading' ? 'Subscribing...' : 'Subscribe'}
               </button>

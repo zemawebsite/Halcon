@@ -15,28 +15,28 @@ export default function ValueProposition() {
   const items = content.valuePropositions || []
 
   return (
-    <section id="value-proposition" className="relative py-6 pb-12">
+    <section id="value-proposition" className="relative pt-2 pb-8">
       <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
-        <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl shadow-halcon-navy/10 border border-white px-6 sm:px-8 py-8">
-          <div className="text-center mb-7">
-            <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-[0.14em] text-gradient-sapphire">
+        <div className="bg-white/95 rounded-2xl shadow-sm border border-steel-200 px-6 sm:px-8 py-6">
+          <div className="text-center mb-5">
+            <h2 className="text-lg sm:text-xl font-extrabold uppercase tracking-[0.14em] text-halcon-navy">
               Our Value Proposition
             </h2>
-            <div className="mx-auto mt-3 h-1 w-48 sm:w-60 bg-gradient-to-r from-transparent via-halcon-cyan to-transparent rounded-full" />
+            <div className="mx-auto mt-2 h-0.5 w-40 bg-halcon-blue rounded-full" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {items.map((item) => {
               const IconComponent = ICONS[item.icon] || ShieldCheck
               return (
                 <div
                   key={item.id}
-                  className="group bg-white rounded-2xl shadow-md border border-steel-100 p-5 flex items-center gap-4 hover:scale-105 hover:border-halcon-blue/40 hover:shadow-xl transition-all duration-300 cursor-default"
+                  className="bg-white rounded-xl border border-steel-200 p-4 flex items-center gap-3.5"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-sky-50 text-halcon-blue group-hover:bg-gradient-to-br group-hover:from-halcon-blue group-hover:to-halcon-glow group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm">
+                  <div className="w-10 h-10 rounded-lg bg-halcon-ice text-halcon-blue flex items-center justify-center shrink-0">
                     <IconComponent className="w-5 h-5" />
                   </div>
-                  <span className="text-sm font-semibold text-steel-800 group-hover:text-halcon-blue transition-colors duration-300 leading-snug">
+                  <span className="text-sm font-semibold text-steel-800 leading-snug">
                     {item.label}
                   </span>
                 </div>
