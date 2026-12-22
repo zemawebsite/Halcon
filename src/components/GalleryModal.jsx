@@ -177,6 +177,8 @@ export default function GalleryModal({ isOpen, onClose, onBookConsultation }) {
                         <img
                           src={proj.image}
                           alt={proj.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         {proj.category && (

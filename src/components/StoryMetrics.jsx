@@ -27,8 +27,10 @@ export default function StoryMetrics() {
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl overflow-hidden shadow-xl border border-white/15 bg-halcon-navy">
               <img
-                src="./images/real/halcon-hq.jpg"
+                src={story.image || 'https://halcon-api.rojel-nigeria.workers.dev/media/halcon-hq.jpg'}
                 alt="HALCON Engineering Associates Limited Head Office & Equipment Yard, Enugu"
+                loading="lazy"
+                decoding="async"
                 className="w-full aspect-[16/10] object-cover contrast-[1.06] saturate-[1.08]"
               />
               <div className="px-4 py-3 bg-halcon-deep border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-steel-300">

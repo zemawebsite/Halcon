@@ -1,7 +1,9 @@
-// Client-side image resizer & optimizer (max 1200px JPEG @ 0.82 quality)
-// Ensures instant, reliable photo uploads for Showcase & Past Projects Gallery
+// Image optimizer + direct Edge Media upload (max 1400px JPEG @ 0.82 quality)
+// Uploads directly to the fast Edge Media CDN and returns a lightweight public URL
 
-export function processUploadedImage(file, maxDimension = 1200, quality = 0.82) {
+import { halconApi } from './api'
+
+function compressToDataUrl(file, maxDimension = 1400, quality = 0.82) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) {
       reject(new Error('Please select a valid image file.'))
@@ -34,4 +36,27 @@ export function processUploadedImage(file, maxDimension = 1200, quality = 0.82) 
     }
     reader.readAsDataURL(file)
   })
+}
+
+export async function processUploadedImage(file, maxDimension = 1400, quality = 0.82) {
+  const dataUrl = await compressToDataUrl(file, maxDimension, quality)
+  try {
+    const res = await halconApi.uploadMedia(dataUrl)
+    if (res?.url) return res.url
+  } catch {
+    // Graceful fallback if offline
+  }
+  return dataUrl
+}
+
+export async function deleteUploadedMediaIfManaged(url) {
+  if (!url || typeof url !== 'string') return
+  const match = url.match(/\/media\/(img-[a-zA-Z0-9._-]+)$/)
+  if (match && match[1]) {
+    try {
+      await halconApi.deleteMedia(match[1])
+    } catch {
+      // non-fatal
+    }
+  }
 }

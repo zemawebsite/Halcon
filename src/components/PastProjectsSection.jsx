@@ -104,6 +104,8 @@ export default function PastProjectsSection({ onOpenQuote }) {
                 <img
                   src={proj.image}
                   alt={proj.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover contrast-[1.05] saturate-[1.06] transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-halcon-deep/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />

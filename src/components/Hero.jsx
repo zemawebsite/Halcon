@@ -12,8 +12,10 @@ export default function Hero() {
     >
       <div className="absolute inset-0">
         <img
-          src="./images/hero-bridge.jpg"
+          src={hero.image || 'https://halcon-api.rojel-nigeria.workers.dev/media/hero-bridge.jpg'}
           alt="HALCON Civil Engineering Bridge and Highway Infrastructure"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center animate-hero-pan"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-halcon-deep/92 via-halcon-navy/65 to-halcon-deep/40" />

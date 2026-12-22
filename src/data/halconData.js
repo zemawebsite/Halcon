@@ -76,6 +76,8 @@ export const STORY_METRICS = [
   { value: '100%', label: 'Major Construction & EPC', icon: 'hard-hat' },
 ]
 
+export const MEDIA_CDN = 'https://halcon-api.rojel-nigeria.workers.dev/media'
+
 export const FEATURED_CATEGORIES = [
   {
     id: 'civil-roads',
@@ -84,7 +86,7 @@ export const FEATURED_CATEGORIES = [
     location: 'UNN, ESUT & Fed. Poly Oko',
     frameColor: '#13489C',
     subtitle: 'General studies complexes, pharmaceutical faculties, lecture halls, and institutional buildings.',
-    image: './images/real/unn-admin-remodelled.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unn-admin-remodelled.jpg',
     zoomIn: true,
     filterKey: 'epc',
   },
@@ -95,7 +97,7 @@ export const FEATURED_CATEGORIES = [
     location: 'Enugu, Awka & Nationwide',
     frameColor: '#0B2A5E',
     subtitle: 'Monumental university entrance gates, highways, bridges, drainage culverts & central stores.',
-    image: './images/real/unizik-main-gate.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unizik-main-gate.jpg',
     filterKey: 'civil',
   },
   {
@@ -105,7 +107,7 @@ export const FEATURED_CATEGORIES = [
     location: 'Enugu HQ • Onshore & Offshore',
     frameColor: '#334155',
     subtitle: 'Full heavy civil plant fleet, piling, shoreline protection, structural steel & EPC delivery.',
-    image: './images/real/halcon-hq.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/halcon-hq.jpg',
     filterKey: 'marine',
   },
 ]
@@ -144,7 +146,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'General Studies Building — University of Nigeria (UNN)',
     category: 'Institutional Buildings',
     location: 'Nsukka, Enugu State',
-    image: './images/real/unn-general-studies.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unn-general-studies.jpg',
     description:
       'Completed multi-story General Studies academic building constructed by HALCON Engineering Associates Limited for the University of Nigeria.',
   },
@@ -153,7 +155,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Pharmaceutical Building — ESUT (Front Elevation)',
     category: 'Academic & Laboratory',
     location: 'Enugu State',
-    image: './images/real/esut-pharma-front.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/esut-pharma-front.jpg',
     description:
       'Completed Faculty of Pharmaceutical Sciences complex delivered with full civil, structural, mechanical, and electrical finishing for ESUT.',
   },
@@ -162,7 +164,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Lecture Hall & Offices — Federal Polytechnic Oko',
     category: 'Institutional Buildings',
     location: 'Oko, Anambra State',
-    image: './images/real/fedpoly-oko-hall.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/fedpoly-oko-hall.jpg',
     description:
       'Completed lecture hall auditorium and administrative offices executed to Federal Ministry of Works Category D specifications.',
   },
@@ -171,7 +173,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Main Entrance Gate — Nnamdi Azikiwe University',
     category: 'Civil & Structural Works',
     location: 'Awka, Anambra State',
-    image: './images/real/unizik-main-gate.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unizik-main-gate.jpg',
     description:
       'Iconic main entrance gateway and multi-lane structural portal constructed for Nnamdi Azikiwe University, Awka.',
   },
@@ -180,7 +182,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Completed Central Store — UNIZIK Awka',
     category: 'Industrial & Storage',
     location: 'Awka, Anambra State',
-    image: './images/real/unizik-central-store.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unizik-central-store.jpg',
     description:
       'Purpose-built institutional central warehouse and logistics facility delivered by HALCON Engineering Associates Limited.',
   },
@@ -189,7 +191,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Aerial View of Lecture Hall Complex — Fed. Poly Oko',
     category: 'Campus Infrastructure',
     location: 'Oko, Anambra State',
-    image: './images/real/fedpoly-oko-aerial.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/fedpoly-oko-aerial.jpg',
     description:
       'Aerial overview of HALCON’s completed lecture hall complex, site drainage, and surrounding civil access works.',
   },
@@ -198,7 +200,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'Completed Pharmaceutical Building Complex',
     category: 'Major Construction',
     location: 'Enugu State',
-    image: './images/real/esut-pharma-main.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/esut-pharma-main.jpg',
     description:
       'Full architectural and structural execution of the Pharmaceutical Building complex by HALCON Engineering Associates Limited.',
   },
@@ -207,7 +209,7 @@ export const PAST_PROJECTS_ARCHIVE = [
     title: 'HALCON Head Office & Heavy Equipment Yard',
     category: 'Plant & Equipment',
     location: 'Km 8, Enugu-Abakaliki Expressway',
-    image: './images/real/halcon-hq.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/halcon-hq.jpg',
     description:
       'HALCON’s Enugu headquarters, maintenance workshops, and heavy earthmoving & civil engineering plant fleet ready for nationwide mobilization.',
   },

@@ -51,6 +51,8 @@ export default function ServicesShowcase() {
               <img
                 src={category.image}
                 alt={category.title}
+                loading="lazy"
+                decoding="async"
                 className={`w-full h-full object-cover object-center transition-transform duration-700 ${
                   category.zoomIn ? 'scale-[1.18]' : ''
                 }`}

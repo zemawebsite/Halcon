@@ -28,7 +28,7 @@ import {
 } from 'lucide-react'
 import { useSiteContent } from '../context/SiteContentContext'
 import { halconApi } from '../lib/api'
-import { processUploadedImage } from '../lib/imageUpload'
+import { processUploadedImage, deleteUploadedMediaIfManaged } from '../lib/imageUpload'
 import { playHalconDing, primeHalconAudio } from '../lib/notificationSound'
 import { buildNewsletterPreviewHtml, buildTemplatePreviewHtml } from './AdminEmailPreviews'
 
@@ -118,7 +118,7 @@ export default function AdminDashboard({
     tag: 'Infrastructure',
     location: '',
     subtitle: '',
-    image: './images/cat-civil-roads.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/unn-admin-remodelled.jpg',
     filterKey: 'civil',
   })
 
@@ -129,7 +129,7 @@ export default function AdminDashboard({
     category: 'Civil & Bridges',
     location: '',
     description: '',
-    image: './images/hero-bridge.jpg',
+    image: 'https://halcon-api.rojel-nigeria.workers.dev/media/hero-bridge.jpg',
   })
 
   const [newOffice, setNewOffice] = useState({
@@ -291,12 +291,13 @@ export default function AdminDashboard({
     }
   }
 
-  // Photo upload helper
+  // Photo upload helper (optimizes & uploads to Edge Media CDN)
   const handlePhotoFile = async (file, onDone) => {
     try {
-      const dataUrl = await processUploadedImage(file)
-      onDone(dataUrl)
-      showToast('Photo optimized and attached.')
+      showToast('Optimizing and uploading photo...')
+      const uploadedUrl = await processUploadedImage(file)
+      onDone(uploadedUrl)
+      showToast('Photo uploaded and saved live.')
     } catch (err) {
       showToast(err.message || 'Could not process image.')
     }
@@ -1335,6 +1336,7 @@ export default function AdminDashboard({
                           <input
                             type="text"
                             value={proj.title}
+                            placeholder="Project Title"
                             onChange={(e) =>
                               updateContent((p) => ({
                                 ...p,
@@ -1347,7 +1349,22 @@ export default function AdminDashboard({
                           />
                           <input
                             type="text"
+                            value={proj.category || ''}
+                            placeholder="Category"
+                            onChange={(e) =>
+                              updateContent((p) => ({
+                                ...p,
+                                pastProjects: p.pastProjects.map((x) =>
+                                  x.id === proj.id ? { ...x, category: e.target.value } : x,
+                                ),
+                              }))
+                            }
+                            className="neo-input px-2.5 py-1.5 text-xs"
+                          />
+                          <input
+                            type="text"
                             value={proj.location}
+                            placeholder="Location"
                             onChange={(e) =>
                               updateContent((p) => ({
                                 ...p,
@@ -1359,8 +1376,9 @@ export default function AdminDashboard({
                             className="neo-input px-2.5 py-1.5 text-xs"
                           />
                           <textarea
-                            rows={2}
+                            rows={3}
                             value={proj.description}
+                            placeholder="Project Write-Up"
                             onChange={(e) =>
                               updateContent((p) => ({
                                 ...p,
@@ -1371,12 +1389,33 @@ export default function AdminDashboard({
                             }
                             className="neo-input px-2.5 py-1.5 text-xs"
                           />
+                          <label className="neo-btn bg-halcon-ice text-halcon-navy text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center justify-center gap-1 cursor-pointer">
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Replace Photo</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) =>
+                                e.target.files?.[0] &&
+                                handlePhotoFile(e.target.files[0], (imgUrl) => {
+                                  deleteUploadedMediaIfManaged(proj.image)
+                                  updateContent((p) => ({
+                                    ...p,
+                                    pastProjects: p.pastProjects.map((x) =>
+                                      x.id === proj.id ? { ...x, image: imgUrl } : x,
+                                    ),
+                                  }))
+                                })
+                              }
+                            />
+                          </label>
                           <button
                             type="button"
                             onClick={() => setEditingGalleryId(null)}
                             className="neo-btn bg-halcon-navy text-white text-xs font-bold py-1.5 rounded-lg"
                           >
-                            Save
+                            Done Editing
                           </button>
                         </>
                       ) : (
@@ -1392,16 +1431,18 @@ export default function AdminDashboard({
                               onClick={() => setEditingGalleryId(proj.id)}
                               className="neo-btn flex-1 bg-white text-halcon-navy text-xs font-bold py-1.5 rounded-lg"
                             >
-                              Edit
+                              Edit Photo &amp; Write-Up
                             </button>
                             <button
                               type="button"
-                              onClick={() =>
+                              onClick={() => {
+                                deleteUploadedMediaIfManaged(proj.image)
                                 updateContent((p) => ({
                                   ...p,
                                   pastProjects: p.pastProjects.filter((x) => x.id !== proj.id),
                                 }))
-                              }
+                                showToast('Project and image removed.')
+                              }}
                               className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
                             >
                               <Trash2 className="w-4 h-4" />

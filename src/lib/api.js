@@ -97,6 +97,12 @@ export const halconApi = {
   // Push Notifications
   subscribePush: (subscription) => request('/api/push/subscribe', { method: 'POST', body: subscription, auth: true }),
   sendTestPush: () => request('/api/push/test', { method: 'POST', auth: true }),
+
+  // Edge Media Storage (Upload & Delete)
+  uploadMedia: (dataUrl, key) =>
+    request('/api/media/upload', { method: 'POST', body: { dataUrl, key }, auth: true }),
+  deleteMedia: (key) =>
+    request(`/api/media/${encodeURIComponent(key)}`, { method: 'DELETE', auth: true }),
 }
 
 export const getStoredToken = getAuthToken

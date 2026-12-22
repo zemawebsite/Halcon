@@ -98,8 +98,9 @@ export default function Navbar({ onOpenQuote, onOpenGallery }) {
         {/* Logo */}
         <a href="#home" className="flex items-center gap-3 group shrink-0">
           <img
-            src="./halcon-logo.png"
+            src="https://halcon-api.rojel-nigeria.workers.dev/media/halcon-logo.png"
             alt="HALCON Engineers & Builders"
+            decoding="async"
             className="h-10 sm:h-11 w-auto object-contain rounded-md shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </a>

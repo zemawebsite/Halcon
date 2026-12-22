@@ -82,8 +82,10 @@ export default function Footer({ onOpenQuote }) {
           {/* Column 1: Brand & Leadership */}
           <div>
             <img
-              src="./halcon-logo.png"
+              src="https://halcon-api.rojel-nigeria.workers.dev/media/halcon-logo.png"
               alt="HALCON Engineers & Builders"
+              loading="lazy"
+              decoding="async"
               className="h-12 w-auto object-contain rounded-md shadow-md mb-5"
             />
             <p className="text-sm text-steel-300 leading-relaxed">
